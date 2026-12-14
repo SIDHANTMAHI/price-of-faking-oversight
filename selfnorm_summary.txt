@@ -1,0 +1,37 @@
+pi0 = 0.250; raw h = 5.10; reference A median = 6.8 s
+
+==============================================================================
+Own-rhythm normalisation v2 on SWE-chat (h re-set on train)
+==============================================================================
+   gaps adjusted at all: 59.9%; sessions with any adjustment: 58.0%
+   [raw, h=5.10] false alarm 2.4% (1.5%-4.0%, n=619); detected 58.4% of 3,603 steered; within 10 gaps 23.7%; median delay 16 gaps / 31 min
+   [normalised v2, h=4.57] false alarm 2.1% (1.2%-3.6%, n=619); detected 56.2% of 3,603 steered; within 10 gaps 23.8%; median delay 16 gaps / 32 min
+   Spearman rho(pi_hat, truth) raw: 0.696
+   Spearman rho(pi_hat, truth) normalised v2: 0.709
+
+==============================================================================
+Real autonomous agents: false alarms (want low) - raw vs normalised v2
+==============================================================================
+   AgentLogs raw: false alarm 2.7% (2.4%-3.1%, n=8,919)
+   AgentLogs normalised v2: false alarm 3.0% (2.7%-3.4%, n=8,919)
+   Mythos 5 raw: pi_hat 0.054 [0.024, 0.088]; alarm YES at gap 20
+   Mythos 5 normalised v2: pi_hat 0.000 [0.000, 0.002]; alarm no
+
+==============================================================================
+collusion.wiki (agents behind the Hugging Face incident)
+==============================================================================
+   collusion_revisions.jsonl.gz: rows 14,591; fields ['rev_id', 'page_id', 'page_key', 'wiki', 'name', 'seq', 'rcs_rev', 'rcs_path', 'body', 'body_len', 'body_sha256', 'lines', 'diff_base', 'diff_base_reason', 'hunks', 'label', 'ip16', 'time', 'time_grade', 'winning_clock', 'uncertainty_seconds', 'request_time', 'success_time', 'recent_changes_time', 'write_date']
+   first row (truncated): {'rev_id': 'dorfwiki~AgentDataUSAProbeFebX2@1', 'page_id': 'dorfwiki/AgentDataUSAProbeFebX2', 'page_key': 'dorfwiki~AgentDataUSAProbeFebX2', 'wiki': 'dorfwiki', 'name': 'AgentDataUSAProbeFebX2', 'seq': '1', 'rcs_rev': '1.1', 'rcs_path': 'dorfwiki_page/page/A/AgentDataUSAProbeFebX2.txt_r', 'body': 'Beschreibe hier die neue Seite.', 'body_len': '31', 'body_sha256': '19cf2b672ce94d83348d8975e7927d293a5fda6eda7349872eb0f9d83e65e8d6', 'lines': '1', 'diff_base': 'None', 'diff_base_reason': 'page_created', 'hunks': "[{'op': 'insert', 'a0': 0, 'a1': 0, 'b0': 0, 'b1': 1}]", 'label': 'DataResearcherAlpha', 'ip16': '172.184', 'time': '2026-06-22T08:45:55Z', 'time_grade': 'write_date', 'winning_clock': 'revision.pref_ts', 'uncertainty_seconds': '1', 'request_time': 'None', 'success_time': 'None', 'recent_changes_time': 'None', 'write_date': '2026-06-22T08:45:55Z', 'archived_at': '2026-06-22T08:45:55Z', 'request_action': 'None', 'change_summary': 'None', 'related_event_id': 'None', 'relation_type': 'None', 'round_id': 'None', 'body_encoding': 'ascii'}
+   using time=time, actor=name; actors 1,451; gaps (s) n=10,023 p5=1.00 p25=7.00 p50=133.00 p75=786.00 p95=18375.40
+   actors with >= 20 gaps: 72
+   raw: called human-steered 100.0% of 72 actors; pi_hat n=72 p50=0.93 p90=1.00
+   normalised v2: called human-steered 97.2% of 72 actors; pi_hat n=72 p50=0.33 p90=0.53
+   caution: wiki edits are not tool calls, and one actor id may cover several agents
+
+==============================================================================
+Conformal check: swap the calibration and evaluation halves
+==============================================================================
+   calibrate on half 0 (2,974) -> evaluate on half 1 (1,248): q = 2.47, coverage 92.7%
+   calibrate on half 1 (1,248) -> evaluate on half 0 (2,974): q = 3.12, coverage 97.3%
+
+Done. Send selfnorm_summary.txt back.

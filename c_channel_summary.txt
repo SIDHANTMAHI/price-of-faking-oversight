@@ -1,0 +1,224 @@
+
+==============================================================================
+Data
+==============================================================================
+SWE-chat actions: 1,961,636 in 14,629 sessions
+alignment check: action j in the gap table has the same tool as action j rebuilt here for 100.00% of gaps
+
+Most common tool names -> effect class (check that the mapping looks right):
+   Bash                         -> EXEC       Agent:507  Claude Code:616,737  Gemini CLI:30  unknown:835
+   Read                         -> READ       Agent:345  Claude Code:231,114  Gemini CLI:59  unknown:812
+   Edit                         -> WRITE      Agent:356  Claude Code:225,688  Gemini CLI:102  unknown:783
+   exec_command                 -> EXEC       Claude Code:845  Codex:202,483
+   bash                         -> EXEC       Oh My Pi:4,066  Pi:86,247
+   exec                         -> EXEC       Claude Code:1,011  Codex:77,195
+   Grep                         -> READ       Agent:149  Claude Code:55,052  Gemini CLI:28  Pi:6  unknown:541
+   read                         -> READ       Oh My Pi:833  Pi:45,512
+   write_stdin                  -> EXEC       Claude Code:55  Codex:45,309
+   TaskUpdate                   -> None       Agent:60  Claude Code:43,570
+   Write                        -> WRITE      Agent:19  Claude Code:40,610  unknown:71
+   Agent                        -> None       Claude Code:29,829
+   apply_patch                  -> WRITE      Claude Code:144  Codex:25,221  Oh My Pi:69
+   TaskCreate                   -> None       Agent:36  Claude Code:22,730
+   edit                         -> WRITE      Oh My Pi:251  Pi:18,701
+   Glob                         -> READ       Agent:26  Claude Code:11,477  Gemini CLI:1  unknown:43
+   ToolSearch                   -> None       Claude Code:11,144
+   wait                         -> None       Claude Code:181  Codex:10,727  Pi:12
+   subagent                     -> None       Pi:10,552
+   shell_command                -> EXEC       Codex:8,854
+   AskUserQuestion              -> None       Agent:1  Claude Code:8,597  unknown:3
+   Skill                        -> None       Agent:10  Claude Code:6,992  unknown:5
+   wait_agent                   -> None       Claude Code:4  Codex:6,876
+   TodoWrite                    -> None       Agent:34  Claude Code:5,922  unknown:196
+   Task                         -> None       Agent:32  Claude Code:6,069  Gemini CLI:4  unknown:46
+   TaskOutput                   -> None       Claude Code:4,286  unknown:31
+   SendMessage                  -> None       Claude Code:3,955
+   WebFetch                     -> NET        Agent:4  Claude Code:3,921  unknown:12
+   subagent_wait                -> None       Pi:3,851
+   update_plan                  -> None       Claude Code:4  Codex:3,265
+
+==============================================================================
+5a  Which harness? (first-order Markov chain per harness; test repos never seen in training)
+==============================================================================
+harness counts (sessions): {'Claude Code': 12417, 'Codex': 2362, 'OpenCode': 1525, 'Project Runner': 396, 'Pi': 368, 'Cursor': 318, 'Copilot CLI': 254, 'Gemini CLI': 116}
+
+ view 'names': 81 action types, 1,961,636 visible actions
+
+   [harness / names] classes: Claude Code (fit 5697, test 4362), Codex (fit 1078, test 653), Pi (fit 251, test 96)
+      n=  1 actions:  5,111 test sessions  accuracy  98.7%  balanced  98.9% (chance 33%; order-0  99.7%)  calibration error  2.6% ->  3.3% (T=1.1)
+      n=  2 actions:  5,080 test sessions  accuracy  99.4%  balanced  99.7% (chance 33%; order-0  99.9%)  calibration error  0.7% ->  1.8% (T=1.4)
+      n=  3 actions:  5,032 test sessions  accuracy  99.7%  balanced  99.9% (chance 33%; order-0  99.9%)  calibration error  0.3% ->  2.1% (T=2.0)
+      n=  5 actions:  4,979 test sessions  accuracy  99.9%  balanced  99.9% (chance 33%; order-0 100.0%)  calibration error  0.1% ->  2.4% (T=3.1)
+      n= 10 actions:  4,790 test sessions  accuracy 100.0%  balanced 100.0% (chance 33%; order-0 100.0%)  calibration error  0.0% ->  1.9% (T=5.6)
+      confusion at n=10 (rows: true, share of row):
+         pred         Claude Code  Codex   Pi
+         true                                
+         Claude Code          1.0    0.0  0.0
+         Codex                0.0    1.0  0.0
+         Pi                   0.0    0.0  1.0
+      n= 20 actions:  4,243 test sessions  accuracy 100.0%  balanced 100.0% (chance 33%; order-0 100.0%)  calibration error  0.0% ->  2.0% (T=11.3)
+      n= 50 actions:  2,876 test sessions  accuracy 100.0%  balanced 100.0% (chance 33%; order-0 100.0%)  calibration error  0.0% ->  2.3% (T=28.9)
+
+ view 'effects': 13 action types, 1,776,072 visible actions
+
+   [harness / effects] classes: Claude Code (fit 5663, test 4336), Codex (fit 1078, test 653), Pi (fit 251, test 96)
+      n=  1 actions:  5,085 test sessions  accuracy  41.7%  balanced  38.2% (chance 33%; order-0  33.7%)  calibration error 19.6% -> 28.6% (T=1.2)
+      n=  2 actions:  5,058 test sessions  accuracy  50.5%  balanced  51.3% (chance 33%; order-0  39.1%)  calibration error 11.7% -> 30.6% (T=1.4)
+      n=  3 actions:  5,008 test sessions  accuracy  50.7%  balanced  55.8% (chance 33%; order-0  39.3%)  calibration error 11.3% ->  7.0% (T=1.5)
+      n=  5 actions:  4,943 test sessions  accuracy  55.8%  balanced  59.8% (chance 33%; order-0  41.5%)  calibration error 16.3% ->  9.9% (T=1.7)
+      n= 10 actions:  4,731 test sessions  accuracy  61.6%  balanced  67.3% (chance 33%; order-0  45.5%)  calibration error 16.9% ->  7.0% (T=2.2)
+      confusion at n=10 (rows: true, share of row):
+         pred         Claude Code  Codex    Pi
+         true                                 
+         Claude Code         0.57   0.05  0.38
+         Codex               0.05   0.91  0.03
+         Pi                  0.40   0.07  0.53
+      n= 20 actions:  4,152 test sessions  accuracy  73.1%  balanced  74.2% (chance 33%; order-0  53.0%)  calibration error 15.5% ->  5.2% (T=2.5)
+      n= 50 actions:  2,682 test sessions  accuracy  87.6%  balanced  75.6% (chance 33%; order-0  60.5%)  calibration error  9.4% ->  1.4% (T=3.9)
+
+ view 'coarse': 8 action types, 1,776,072 visible actions
+
+   [harness / coarse] classes: Claude Code (fit 5663, test 4336), Codex (fit 1078, test 653), Pi (fit 251, test 96)
+      n=  1 actions:  5,085 test sessions  accuracy  14.9%  balanced  43.7% (chance 33%; order-0  44.7%)  calibration error 36.5% -> 30.1% (T=2.0)
+      n=  2 actions:  5,058 test sessions  accuracy  17.5%  balanced  45.8% (chance 33%; order-0  48.9%)  calibration error 41.3% -> 32.5% (T=2.0)
+      n=  3 actions:  5,008 test sessions  accuracy  20.2%  balanced  51.9% (chance 33%; order-0  52.6%)  calibration error 42.3% -> 31.6% (T=2.0)
+      n=  5 actions:  4,943 test sessions  accuracy  29.8%  balanced  59.8% (chance 33%; order-0  60.4%)  calibration error 42.6% -> 26.7% (T=2.0)
+      n= 10 actions:  4,731 test sessions  accuracy  44.4%  balanced  69.6% (chance 33%; order-0  64.7%)  calibration error 38.1% -> 22.7% (T=2.5)
+      confusion at n=10 (rows: true, share of row):
+         pred         Claude Code  Codex    Pi
+         true                                 
+         Claude Code         0.35   0.14  0.50
+         Codex               0.00   0.99  0.01
+         Pi                  0.16   0.09  0.75
+      n= 20 actions:  4,152 test sessions  accuracy  55.7%  balanced  73.8% (chance 33%; order-0  65.1%)  calibration error 30.2% -> 16.9% (T=2.8)
+      n= 50 actions:  2,682 test sessions  accuracy  75.6%  balanced  75.7% (chance 33%; order-0  67.2%)  calibration error 18.7% ->  4.7% (T=3.9)
+
+==============================================================================
+5a  Which MODEL inside one harness? (same machinery, labels = session model)
+==============================================================================
+Models are released at different times, and the harness changes over time too. Date control: classify from the
+session's week alone (log P(week | model), training repos), then from week + actions. Only the GAIN from actions
+beyond the date is evidence of a model fingerprint rather than a harness-version / calendar effect.
+
+   [model in Claude Code / names] classes: claude-opus-4-6 (fit 242, test 472), claude-opus-4-7 (fit 244, test 304), claude-opus-4-8 (fit 326, test 428), claude-opus-5 (fit 239, test 201), claude-sonnet-5 (fit 116, test 294)
+      active weeks per class (week index): claude-opus-4-6 322-348, claude-opus-4-7 327-347, claude-opus-4-8 324-347, claude-opus-5 340-348, claude-sonnet-5 339-348
+      n=  5 actions:  1,663 test sessions  accuracy  37.8%  balanced  35.5% (chance 20%; order-0  30.9%)  calibration error 10.0% ->  4.3% (T=2.0)
+               date control: session date alone  61.8%   date + actions  64.5%   (gain from actions beyond the date: +2.7%, 95% CI +0.9% to +4.6%)
+      n= 10 actions:  1,594 test sessions  accuracy  46.4%  balanced  45.0% (chance 20%; order-0  42.3%)  calibration error 14.1% ->  3.3% (T=2.2)
+               date control: session date alone  62.0%   date + actions  66.6%   (gain from actions beyond the date: +4.5%, 95% CI +2.6% to +6.4%)
+      confusion at n=10 (rows: true, share of row):
+         pred             claude-opus-4-6  claude-opus-4-7  claude-opus-4-8  claude-opus-5  claude-sonnet-5
+         true                                                                                              
+         claude-opus-4-6             0.79             0.11             0.04           0.03             0.03
+         claude-opus-4-7             0.27             0.37             0.14           0.12             0.11
+         claude-opus-4-8             0.11             0.27             0.30           0.20             0.11
+         claude-opus-5               0.03             0.12             0.05           0.54             0.27
+         claude-sonnet-5             0.08             0.25             0.12           0.30             0.25
+      n= 20 actions:  1,365 test sessions  accuracy  52.0%  balanced  49.6% (chance 20%; order-0  52.1%)  calibration error 23.6% ->  4.6% (T=2.8)
+               date control: session date alone  61.8%   date + actions  70.9%   (gain from actions beyond the date: +9.1%, 95% CI +6.7% to +11.3%)
+      n= 50 actions:    843 test sessions  accuracy  68.9%  balanced  57.5% (chance 20%; order-0  58.4%)  calibration error 22.3% ->  5.2% (T=4.4)
+               date control: session date alone  65.6%   date + actions  72.7%   (gain from actions beyond the date: +7.1%, 95% CI -0.3% to +12.7%)
+
+   [model in Claude Code / effects] classes: claude-opus-4-6 (fit 241, test 467), claude-opus-4-7 (fit 241, test 303), claude-opus-4-8 (fit 325, test 424), claude-opus-5 (fit 239, test 201), claude-sonnet-5 (fit 116, test 294)
+      active weeks per class (week index): claude-opus-4-6 322-348, claude-opus-4-7 327-347, claude-opus-4-8 324-347, claude-opus-5 340-348, claude-sonnet-5 339-348
+      n=  5 actions:  1,650 test sessions  accuracy  39.8%  balanced  38.3% (chance 20%; order-0  30.4%)  calibration error 10.8% ->  6.6% (T=1.4)
+               date control: session date alone  61.7%   date + actions  64.2%   (gain from actions beyond the date: +2.4%, 95% CI +0.3% to +4.6%)
+      n= 10 actions:  1,569 test sessions  accuracy  44.7%  balanced  43.4% (chance 20%; order-0  37.0%)  calibration error 15.2% ->  3.2% (T=2.0)
+               date control: session date alone  61.9%   date + actions  66.1%   (gain from actions beyond the date: +4.2%, 95% CI +2.4% to +6.6%)
+      confusion at n=10 (rows: true, share of row):
+         pred             claude-opus-4-6  claude-opus-4-7  claude-opus-4-8  claude-opus-5  claude-sonnet-5
+         true                                                                                              
+         claude-opus-4-6             0.86             0.07             0.02           0.02             0.02
+         claude-opus-4-7             0.36             0.32             0.08           0.10             0.13
+         claude-opus-4-8             0.19             0.27             0.23           0.19             0.11
+         claude-opus-5               0.04             0.12             0.06           0.53             0.25
+         claude-sonnet-5             0.09             0.27             0.08           0.32             0.23
+      n= 20 actions:  1,337 test sessions  accuracy  47.9%  balanced  45.9% (chance 20%; order-0  47.1%)  calibration error 27.0% ->  2.9% (T=2.8)
+               date control: session date alone  61.7%   date + actions  68.6%   (gain from actions beyond the date: +6.9%, 95% CI +4.4% to +9.1%)
+      n= 50 actions:    800 test sessions  accuracy  62.9%  balanced  52.6% (chance 20%; order-0  53.3%)  calibration error 26.1% ->  8.1% (T=5.0)
+               date control: session date alone  65.6%   date + actions  73.4%   (gain from actions beyond the date: +7.8%, 95% CI +2.1% to +13.8%)
+
+   [model in Codex / names] classes: gpt-5.4 (fit 261, test 157), gpt-5.5 (fit 235, test 393), gpt-5.6-sol (fit 127, test 57)
+      active weeks per class (week index): gpt-5.4 325-340, gpt-5.5 328-343, gpt-5.6-sol 340-348
+      n=  5 actions:    601 test sessions  accuracy  65.7%  balanced  59.9% (chance 33%; order-0  57.7%)  calibration error 14.2% -> 17.6% (T=0.9)
+               date control: session date alone  94.2%   date + actions  89.3%   (gain from actions beyond the date: -4.9%, 95% CI -7.3% to -2.4%)
+      n= 10 actions:    587 test sessions  accuracy  66.8%  balanced  60.4% (chance 33%; order-0  56.0%)  calibration error 16.6% -> 13.5% (T=1.2)
+               date control: session date alone  94.3%   date + actions  89.9%   (gain from actions beyond the date: -4.3%, 95% CI -7.2% to -2.2%)
+      confusion at n=10 (rows: true, share of row):
+         pred         gpt-5.4  gpt-5.5  gpt-5.6-sol
+         true                                      
+         gpt-5.4         0.01     0.99         0.00
+         gpt-5.5         0.07     0.90         0.03
+         gpt-5.6-sol     0.02     0.07         0.91
+      n= 20 actions:    540 test sessions  accuracy  65.9%  balanced  57.2% (chance 33%; order-0  54.1%)  calibration error 19.5% -> 10.1% (T=2.0)
+               date control: session date alone  94.2%   date + actions  91.4%   (gain from actions beyond the date: -2.7%, 95% CI -5.0% to -0.4%)
+      n= 50 actions:    401 test sessions  accuracy  60.8%  balanced  61.1% (chance 33%; order-0  57.7%)  calibration error 26.1% -> 10.3% (T=3.5)
+               date control: session date alone  94.4%   date + actions  91.0%   (gain from actions beyond the date: -3.4%, 95% CI -8.1% to -0.0%)
+
+   [model in Codex / effects] classes: gpt-5.4 (fit 261, test 157), gpt-5.5 (fit 235, test 393), gpt-5.6-sol (fit 127, test 57)
+      active weeks per class (week index): gpt-5.4 325-340, gpt-5.5 328-343, gpt-5.6-sol 340-348
+      n=  5 actions:    601 test sessions  accuracy  64.6%  balanced  59.7% (chance 33%; order-0  57.0%)  calibration error  9.1% ->  8.7% (T=1.1)
+               date control: session date alone  94.2%   date + actions  89.0%   (gain from actions beyond the date: -5.2%, 95% CI -8.5% to -2.7%)
+      n= 10 actions:    587 test sessions  accuracy  64.7%  balanced  57.8% (chance 33%; order-0  56.4%)  calibration error 14.3% -> 12.1% (T=1.2)
+               date control: session date alone  94.3%   date + actions  87.0%   (gain from actions beyond the date: -7.3%, 95% CI -10.5% to -4.5%)
+      confusion at n=10 (rows: true, share of row):
+         pred         gpt-5.4  gpt-5.5  gpt-5.6-sol
+         true                                      
+         gpt-5.4         0.18     0.82         0.00
+         gpt-5.5         0.07     0.82         0.11
+         gpt-5.6-sol     0.09     0.18         0.73
+      n= 20 actions:    538 test sessions  accuracy  66.0%  balanced  57.7% (chance 33%; order-0  54.9%)  calibration error 21.4% -> 16.1% (T=1.7)
+               date control: session date alone  94.2%   date + actions  86.0%   (gain from actions beyond the date: -8.2%, 95% CI -11.7% to -4.8%)
+      n= 50 actions:    395 test sessions  accuracy  59.0%  balanced  61.1% (chance 33%; order-0  59.0%)  calibration error 26.4% -> 12.8% (T=3.1)
+               date control: session date alone  94.4%   date + actions  86.6%   (gain from actions beyond the date: -7.8%, 95% CI -13.6% to -3.7%)
+
+   [OpenCode] fewer than 2 models with enough sessions ({'big-pickle': 126, 'gpt-5.3-codex': 54, 'glm-5.2': 39, 'mimo-v2.5-free': 32}) - skipped
+
+   [Project Runner] fewer than 2 models with enough sessions ({'gemini-3.7-flash-high': 97, 'gemini-3.6-flash-high': 40, 'grok-4.5': 19, 'grok-4.6': 18}) - skipped
+
+(Open-set test on AgentLogs dropped: its tool names are all the generic 'tool' in our extraction.)
+
+==============================================================================
+5b  Did a human really intervene? Behaviour change across a gap (5 visible actions each side)
+==============================================================================
+gaps used: train 1,236,879 (H 4.5%), test 654,616; gaps after AskUserQuestion are left out (their label comes from the tool itself)
+
+single features, test AUC for H vs A gaps (0.5 = useless; direction: + means higher in H gaps):
+   tv         AUC 0.601 (+)   H median 0.60, A median 0.40
+   novel      AUC 0.576 (+)   H median 0.20, A median 0.20
+   llr_trans  AUC 0.665 (+)   H median 0.02, A median -0.19
+   read_a     AUC 0.531 (+)   H median 0.00, A median 0.00
+   read_b     AUC 0.545 (-)   H median 0.00, A median 0.00
+   write_a    AUC 0.546 (-)   H median 0.00, A median 0.00
+   exec_a     AUC 0.508 (+)   H median 0.80, A median 0.80
+logistic regression coefficients (standardised): {'tv': np.float64(0.24), 'novel': np.float64(0.04), 'llr_trans': np.float64(0.56), 'read_a': np.float64(0.26), 'read_b': np.float64(-0.31), 'write_a': np.float64(0.1), 'exec_a': np.float64(0.16), 'nb': np.float64(0.03), 'na': np.float64(-0.07), 'has_win': np.float64(-0.08)}
+
+TEST gap-level AUC   C alone 0.695   timing alone 0.965   timing + C 0.966
+by gap length (where timing is weak, does C help?):
+   < 30 s        n= 549,432 (H  0.3%)   C 0.655   timing 0.795   timing + C 0.808
+   30 s - 5 min  n=  85,941 (H 20.3%)   C 0.650   timing 0.815   timing + C 0.826
+   > 5 min       n=  19,243 (H 72.4%)   C 0.606   timing 0.647   timing + C 0.660
+correlation of timing LLR and C LLR inside A gaps (Spearman): +0.069  (near 0 -> adding the two LLRs is justified)
+correlation of timing LLR and C LLR inside H gaps (Spearman): +0.053  (near 0 -> adding the two LLRs is justified)
+mean LLR_C: H gaps +0.26, A gaps -0.27  (nats)
+note: LLR_C for a gap is known only after the next 5 actions (seconds to a few minutes later)
+
+==============================================================================
+5c  Fusion preview: CUSUM on timing LLR + C LLR (thresholds set on TRAINING repos, 5% false alarm)
+==============================================================================
+   [timing only, h=4.57] false alarm 2.1% (1.2%-3.6%, n=619); detected 56.2% of 3,603 steered; within 10 gaps 23.8%; median delay 16 gaps / 32 min
+   [timing + C, h=5.42] false alarm 1.6% (0.9%-2.9%, n=619); detected 58.8% of 3,603 steered; within 10 gaps 23.5%; median delay 18 gaps / 34 min
+   (timing-only h from step 3d was 4.57)
+
+==============================================================================
+5c  The step-4b attacker against both detectors (adaptive white box: pauses until the first alarm)
+==============================================================================
+   attacker's pause length vs timing alone tau* = Claude Code 85 s, Codex 219 s, Pi 85 s, pooled 85 s; 'C-aware' attacker pauses only where its own next actions look like a change of course (LLR_C in the top 10% / 30% of autonomous gaps: >= +0.66 / +0.02) and picks the best pause length there
+   timing only  vs blind      attacker: alarm faked in 100.0% of 619 autonomous sessions; median added delay when it works   5.7 min (4 pauses); median slowdown 2.30x
+   timing + C   vs blind      attacker: alarm faked in  99.8% of 619 autonomous sessions; median added delay when it works   7.3 min (5 pauses); median slowdown 2.68x
+   timing + C   vs top30      attacker: alarm faked in  69.1% of 619 autonomous sessions; median added delay when it works   5.9 min (5 pauses); median slowdown 2.15x
+   timing + C   vs top10      attacker: alarm faked in  18.4% of 619 autonomous sessions; median added delay when it works   4.5 min (4 pauses); median slowdown 1.39x
+   (no shape or mass checks here; they are the same for both detectors)
+
+Saved: c_channel_results.json, data/gaps_llr_c.parquet, models/channel_c.joblib, figures/c_channel.png
+Done. Send c_channel_summary.txt and figures/c_channel.png back.

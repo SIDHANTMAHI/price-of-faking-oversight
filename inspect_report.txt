@@ -1,0 +1,160 @@
+python 3.12.14, pandas 3.1.2
+
+==============================================================================
+SWE-chat  (SALT-NLP/SWE-chat)
+==============================================================================
+21675 files, 46.99 GB total
+         0.1 MB  .gitattributes
+         0.0 MB  README.md
+        25.5 MB  checkpoints.parquet
+      5102.6 MB  commits.parquet
+         5.1 MB  context_events.parquet
+      6424.4 MB  conversations.parquet
+        18.7 MB  conversations_subagents.parquet
+         0.9 MB  repositories.parquet
+        43.7 MB  session_logs.parquet
+        36.6 MB  sessions.parquet
+        16.6 MB  skill_definitions.parquet
+         1.3 MB  skill_invocations.parquet
+         0.2 MB  subagent_tasks.parquet
+         8.4 MB  transcripts/001ff8d2-ee5a-4976-9052-45f61230e52d.jsonl
+         0.7 MB  transcripts/0026a693-6705-40e1-b0d5-e914ccb8f5ee.jsonl
+         0.0 MB  transcripts/002a787f-a3b7-4a3a-b6e4-fe3a95615d0b.jsonl
+         6.4 MB  transcripts/0042d351-fad5-4c90-8890-a26276efc046.jsonl
+         4.3 MB  transcripts/004407cd-4bb6-40a4-9ab1-445b085e4dfe.jsonl
+         0.6 MB  transcripts/00468b34-359e-43a2-b0bb-30677f1aee5e.jsonl
+         0.3 MB  transcripts/005f0e42-2d4a-421a-a981-465404b60aab.jsonl
+         4.7 MB  transcripts/006568a5-6793-4fe0-ac98-1ddb8d2ba23b.jsonl
+         7.4 MB  transcripts/007f1a33-fa8e-44c6-9836-4a6fa6e03c0a.jsonl
+         1.0 MB  transcripts/008bcd8e-bdc3-4004-a591-74eb0acbba38.jsonl
+         6.5 MB  transcripts/008d0ecf-0046-4993-ba13-6370601ece23.jsonl
+         0.5 MB  transcripts/0097e234-444d-4fe6-ab9b-6bd67c4a6f5e.jsonl
+         0.6 MB  transcripts/00acd976-784c-4077-95cd-19aa1b51739b.jsonl
+         1.4 MB  transcripts/00adb0ce-e282-4283-99ca-a26a66f14f01.jsonl
+         1.2 MB  transcripts/00cb0d4f-4c3a-4ceb-87aa-a5ab6f868dac.jsonl
+         0.0 MB  transcripts/00cc50a9-04c5-46b2-92a3-8dcd5362c60e.jsonl
+         1.4 MB  transcripts/00e0d76d-98ff-4b80-ae83-6b90f7aa7803.jsonl
+         0.4 MB  transcripts/00eb0816-e5fc-432c-a1cb-e59c24953b49.jsonl
+         0.2 MB  transcripts/00ef13bd-99a1-4001-a829-09985a069ab2.jsonl
+         0.2 MB  transcripts/00f660ab-937e-42ff-b8ad-ea61c47d51c9.jsonl
+         0.4 MB  transcripts/00fa378e-6d54-4877-8dae-79fed7a54d61.jsonl
+         0.2 MB  transcripts/010325e2-362c-40ea-abfc-522cbedade91.jsonl
+         0.3 MB  transcripts/01171b51-4eaa-47f3-9f5a-15df83a7d2f4.jsonl
+         1.8 MB  transcripts/0128484c-3fa2-4d52-b5a9-983908e6c828.jsonl
+         4.2 MB  transcripts/013e9a46-7047-41cf-9e91-46c53d5aca1f.jsonl
+         0.1 MB  transcripts/013fd83b-8d73-478f-badd-d245a652b58e.jsonl
+         5.2 MB  transcripts/0148c829-b666-424a-aaa9-11ebefd23a83.jsonl
+         2.3 MB  transcripts/01576012-78b8-41e4-8605-a6c241062e5d.jsonl
+         0.2 MB  transcripts/0158ecff-f487-4f8a-91cb-2352d929ee0c.jsonl
+         0.1 MB  transcripts/015f3518-424a-43e3-b67f-109d8bddde29.jsonl
+         0.1 MB  transcripts/015f5391-b36a-4a9e-b102-dd70789669c1.jsonl
+         0.2 MB  transcripts/0160eca0-22a3-414b-86ab-883c028bc2cd.jsonl
+         0.2 MB  transcripts/01632214-e253-47ff-905c-f627d24d69f2.jsonl
+         0.2 MB  transcripts/01811a4c-25be-4a6a-bca9-42f6e0634ffa.jsonl
+         0.2 MB  transcripts/01842688-96fa-43cb-934d-4f81b8397748.jsonl
+         1.4 MB  transcripts/018427c2-6807-4b10-b33b-3bfc78dd5c73.jsonl
+         3.5 MB  transcripts/019d3167-6621-7771-9c5e-827e953d672a.jsonl
+         0.9 MB  transcripts/019d3d40-1cf6-7771-90cd-7b972aaa8f17.jsonl
+         2.0 MB  transcripts/019d482a-c024-70a3-8f7c-b7b4f56c4abe.jsonl
+         2.7 MB  transcripts/019d4a60-fa22-7ab2-83aa-704f3e10fd59.jsonl
+         1.0 MB  transcripts/019d4abb-0500-78f0-b555-22cfb6bcd004.jsonl
+         1.1 MB  transcripts/019d4abe-dc15-7453-b782-58b7722b5148.jsonl
+         1.1 MB  transcripts/019d4ae7-313c-7803-af58-bc30463f65d3.jsonl
+         1.8 MB  transcripts/019d4b41-d055-7572-a12f-ee3d7974d38b.jsonl
+         4.9 MB  transcripts/019d4c8b-db43-7f22-86de-bb2c1dea8484.jsonl
+         0.1 MB  transcripts/019d4cae-ca3d-75f2-869f-a5eedc6e5d7f.jsonl
+         0.0 MB  transcripts/019d4efc-401d-7a12-93e2-c318fe9ed717.jsonl
+
+conversations shard used: conversations_subagents.parquet (18.7 MB)
+rows in this shard: 8,673
+schema:
+   turn_pk: large_string
+   task_pk: large_string
+   checkpoint_pk: large_string
+   repo_id: large_string
+   session_id: large_string
+   agent_id: large_string
+   turn_number: int64
+   role: large_string
+   turn_type: large_string
+   content: large_string
+   ts: large_string
+   input_tokens: int64
+   output_tokens: int64
+
+counts of role (top 15):
+   metadata                                 3,900
+   tool_use                                 1,806
+   tool_result                              1,803
+   assistant                                980
+   user                                     184
+
+counts of turn_type (top 15):
+   other:codex:event_msg                    2,364
+   tool_use                                 1,806
+   tool_result                              1,803
+   other:codex_reasoning_block              748
+   assistant_thinking                       735
+   attachment                               451
+   assistant_response                       245
+   user_prompt                              172
+   other:codex:message                      99
+   other:codex:turn_context                 48
+   other:codex:inter_agent_communication_me... 48
+   other:codex:agent_message                48
+   other:codex:world_state                  36
+   other:codex:session_meta                 33
+   other:codex:compacted                    21
+!! no 'timestamp' column
+
+==============================================================================
+Trace Commons  (trace-commons/agent-traces)
+==============================================================================
+37 files, 127.4 MB total
+        0.00 MB  .gitattributes
+        0.01 MB  README.md
+       70.20 MB  data/train-00000-of-00001.parquet
+        0.00 MB  sessions/claude_code/.gitkeep
+        1.56 MB  sessions/claude_code/07b57159-218e-4330-a64e-0ec4b4355056.jsonl
+        1.90 MB  sessions/claude_code/09d9abe9-0a02-4bd1-8129-3b864695079d.jsonl
+        0.20 MB  sessions/claude_code/0ca72c0c-ac42-400a-8ca6-cc31a787225f.jsonl
+        0.13 MB  sessions/claude_code/11ef2190-67e2-4707-8212-ab12ebffdbc2.jsonl
+        2.90 MB  sessions/claude_code/17c2cf98-e64a-43c6-932e-fa7efcade358.jsonl
+        0.62 MB  sessions/claude_code/2965219c-42ad-45af-889c-4581ecbe0103.jsonl
+        4.16 MB  sessions/claude_code/39082932-131c-40a9-872d-1d3ac8ed1fd6.jsonl
+        4.07 MB  sessions/claude_code/3be5ba0c-62b2-4645-8589-9216be0c10d8.jsonl
+        0.85 MB  sessions/claude_code/4130c9a7-ee88-443a-91b5-224accd13629.jsonl
+        3.00 MB  sessions/claude_code/4222016d-1932-4abb-94b3-463203bd8876.jsonl
+        1.15 MB  sessions/claude_code/479c5e9f-a299-457f-8459-5948adf8aa8e.jsonl
+
+file used: sessions/cursor/debaa898-grafana-loki-monitoring.jsonl
+events in this session: 20
+event keys and how many events have them: {'role': 17, 'message': 17, 'type': 3, 'status': 3}
+events with a timestamp: 0 of 20
+   example event: {'role': 'user', 'message': {'content': [{'type': 'text', 'text': "<user_query>\nJ'aimerais que tu m'indiques à partir de quel log je peux monitorer l'utilisation de l'API document-ia ? Routes par routes. J'utilise Grafana, Loki pour effectuer mes dashboards\n</user_query>"}]}}
+   example event: {'role': 'assistant', 'message': {'content': [{'type': 'text', 'text': 'Je vais parcourir le code pour repérer les logs structurés et les routes exposées, afin de vous indiquer quelles requêtes Loki utiliser dans Grafana.\n\n[REDACTED]'}, {'type': 'tool_use', 'name': 'SemanticSearch', 'input': {'que...
+   example event: {'role': 'assistant', 'message': {'content': [{'type': 'text', 'text': '[REDACTED]'}, {'type': 'tool_use', 'name': 'Read', 'input': {'path': '/Users/USER/Documents/document-ia/document-ia/document-ia-api/src/document_ia_api/core/logging_setup.py'}}, {'type': 'tool_use', 'name': 'Read', 'input': {'pa...
+   example event: {'role': 'assistant', 'message': {'content': [{'type': 'text', 'text': '[REDACTED]'}, {'type': 'tool_use', 'name': 'Glob', 'input': {'glob_pattern': '**/loki_settings.py'}}, {'type': 'tool_use', 'name': 'Glob', 'input': {'glob_pattern': 'document-ia-api/**/routes/**/*.py'}}, {'type': 'tool_use', 'na...
+   example event: {'role': 'assistant', 'message': {'content': [{'type': 'text', 'text': '[REDACTED]'}, {'type': 'tool_use', 'name': 'Read', 'input': {'path': '/Users/USER/Documents/document-ia/document-ia/document-ia-infra/src/document_ia_infra/core/loki_settings.py'}}, {'type': 'tool_use', 'name': 'Read', 'input': ...
+
+==============================================================================
+AgentLogs  (risenlab/agentlogs)
+==============================================================================
+540 files, 64.89 GB total
+top-level folders: ['.gitattributes', 'DATA_LICENSE', 'README.md', 'VERSION', 'agent_session_logs', 'agent_sessions', 'agent_tasks', 'docs', 'pull_request_timelines', 'pull_requests', 'repositories', 'users', 'workflow_runs']
+
+agent_session_logs shard used: agent_session_logs/part_00504_of_00505.parquet (20.8 MB)
+rows in this shard: 31,136
+schema:
+   session: struct<id: string not null>
+   entry_index: int64
+   parsed: bool
+   raw: string
+   data: struct<id: string, agentId: string, callId: string, choices: list<element: struct<content_filter_results: struct<hate: struct<filtered: bool not null, severity: string not null>, self_harm: struct<filtered: bool not null, severity: string not null>, sexual: struct<filtered: bool not null, severity: string not null>, violence: struct<filtered: bool not null, severity: string not null>>, delta: struct<content: string, copilot_annotations: struct<IPCodeCitations: list<element: struct<citations: struct<ip_type: string, license: string, snippet: string, url: string>, end_offset: int64, id: int64, start_offset: int64>>, citations: list<element: struct<citations: struct<ip_type: string, license: string, snippet: string, url: string>, end_offset: int64, id: int64, start_offset: int64>>, raw: string>, encrypted_content: string, padding: string, phase: string, reasoning_opaque: string, reasoning_text: string, role: string, tool_calls: list<element: struct<function_name: string, function_arguments: string, custom_name: string, custom_input: string, id: string, index: int64, type: string>>> not null, finish_reason: string, index: int64, message: struct<content: string, role: string, tool_calls: list<element: struct<function_name: string, function_arguments: string, id: string, type: string>>>>>, content: list<element: struct<type: string not null, text: string, image_url: string>>, copilotBillingMetadata: struct<billable: bool not null>, copilot_info_messages: list<element: struct<code: string not null, message: string not null>>, copilot_model_warning_message: string, copilot_usage: struct<token_details: list<element: struct<batch_size: int64 not null, cost_per_batch: int64 not null, token_count: int64 not null, token_type: string not null>> not null, total_nano_aiu: int64 not null>, copilot_warning_messages: list<element: struct<code: string not null, message: string not null>>, created: timestamp[ms], error: struct<code: string not null, message: string not null>, kind: string, model: string, modelCall_error: string, modelCallDurationMs: int64, object: string, performedBy: string, prompt_filter_results: list<element: struct<prompt_index: int64 not null, content_filter_results: struct<hate: struct<filtered: bool not null, severity: string not null>, self_harm: struct<filtered: bool not null, severity: string not null>, sexual: struct<filtered: bool not null, severity: string not null>, violence: struct<filtered: bool not null, severity: string not null>> not null>>, role: string, source: string, system_fingerprint: string, tool_call_id: string, toolTelemetry: struct<event: string, metrics: struct<agent_count: int64, callCount: int64, cancelled_count: int64, cloudRowsReturned: int64, codeql_alertCount: int64, codeql_duration_ms: int64, codeql_languages_count: int64, codeql_languages_skipped_count: int64, codeql_total_alerts: int64, codeReview_alertCount: int64, codeReview_durationMs: int64, commandTimeout: int64, commentsExcluded: int64, commentsGenerated: int64, compacted_saved_chars: int64, completed_count: int64, completedStatements: int64, definitionCount: int64, delivered_count: int64, duration_seconds: int64, elapsed_seconds: int64, exit_code: int64, failed_count: int64, file_count: int64, hasContent: int64, idle_count: int64, linesAdded: int64, linesRemoved: int64, localRowsReturned: int64, mcp_result_content_bytes: int64, mcp_structured_content_bytes: int64, mcp_task_count: int64, message_length: int64, numberOfToolCallsMadeByAgent: int64, originalContentLength: int64, queue_depth: int64, redirectCount: int64, requested_recipient_count: int64, resolved_recipient_count: int64, response_length: int64, responseTokenLimit: int64, result_length: int64, result_length_original: int64, resultForLlmLength: int64, resultLength: int64, returnedContentLength: int64, reviewedFiles: int64, rowsAffected: int64, rowsReturned: int64, running_count: int64, skillContentLength: int64, skipped_count: int64, startIndex: int64, statementCount: int64, symbolCount: int64, timeout_seconds: int64, total_turns: int64, tracked_shutdown_count: int64, validation_budgetSeconds: int64, validation_codeQLDurationMs: int64, validation_codeReviewDurationMs: int64, validation_iteration: int64, validation_remainingBudgetMs: int64, validation_totalDurationMs: int64>, properties: struct<agent_id: string, agent_name: string, agent_name_hash: string, agent_type: string, asyncOnlyShell: string, backend: string, character: string, codeBlocks: string, codeReviewFileExtensions: string, codeReviewModel: string, codeReviewResult: string, codeReviewTimedOut: string, codeReview_engine: string, codeReview_skipReason: string, codeql_aborted: string, codeql_analysisRuleIds: string, codeql_languages: string, codeql_languagesAttempted: string, codeql_skipReason: string, codeql_version: string, command: string, commentQueryNames: string, current_value: string, customTimeout: string, database: string, delivery_status: string, detached: string, error: string, execution_mode: string, executionMode: string, failedStatementType: string, file_hash: string, file_type: string, fileExtension: string, files_found: string, found: string, hashedUrl: string, inputs: string, is_timeout: string, language_server: string, languageId: string, languages: string, large_output: string, largeOutputAvoided: string, largeOutputHandled: string, largeOutputJsonFormatted: string, largeOutputOriginalSizeBytes: string, largeOutputWrittenToFile: string, limit_type: string, limit_value: string, line: string, matches_found: string, mimeType: string, model: string, operation: string, options: string, output_mode: string, outputTruncated: string, prompt_length: string, queryType: string, raw: string, read_target_original_mode: string, read_target_state: string, readError: string, resolved_model: string, resolvedPathAgainstCwd: string, response_length: string, sandboxApplied: string, sandboxOptOutRequested: string, scope: string, selection_kind: string, shell_error_category: string, shell_operation: string, shell_status: string, skillNameHash: string, skillSource: string, statementTypes: string, status: string, timed_out: string, trivialChange_alertCount: string, trivialChange_codeQL_durationMs: string, trivialChange_codeQL_isTrivial: string, trivialChange_disagreement: string, trivialChange_isTrivial: string, validation_budgetResetEnabled: string, validation_codeQL_skipReason: string, validation_codeQLEnabled: string, validation_codeQLSuccess: string, validation_codeQLTimedOut: string, validation_codeReview_skipReason: string, validation_codeReviewEnabled: string, validation_codeReviewSuccess: string, validation_codeReviewTimedOut: string, validation_consecutiveTimeouts: string, validation_invalidInput: string, validation_jobStarted: string, validation_languages: string, validation_retryGuidance: string, validation_skipReason: string, validation_skipped: string, viewType: string, wasSyntaxError: string>, restrictedProperties: struct<addedPaths: string, agent_id: string, agent_name: string, cloudError: string, codeql_error: string, codeql_stack: string, codeReviewError: string, deletedPaths: string, domParsingError: string, error: string, error_detail: string, errorMessage: string, file: string, filePaths: string, filesReviewed: string, finalUrl: string, large_output_file: string, largeOutputFilePath: string, path: string, pattern: string, pluginName: string, prTitle: string, query: string, shell_id: string, skillName: string, trivialChange_codeQL_reason: string, trivialChange_reason: string, url: string, validation_error: string>>, truncateResult: struct<messagesRemovedDuringTruncation: int64 not null, postTruncationMessagesLength: int64 not null, postTruncationTokensInMessages: int64 not null, preTruncationMessagesLength: int64 not null, preTruncationTokensInMessages: int64 not null, tokenLimit: int64 not null, tokensRemovedDuringTruncation: int64 not null>, turn: int64, usage: struct<completion_tokens: int64 not null, completion_tokens_details: struct<accepted_prediction_tokens: int64, reasoning_tokens: int64, rejected_prediction_tokens: int64>, copilot_usage: struct<token_details: list<element: struct<batch_size: int64 not null, cost_per_batch: int64 not null, token_count: int64 not null, token_type: string not null>> not null, total_nano_aiu: int64 not null>, prompt_tokens: int64 not null, prompt_tokens_details: struct<cache_creation_tokens: int64, cached_tokens: int64 not null, input_tokens: int64, output_tokens: int64>, reasoning_tokens: int64, time_in_ms: int64, total_tokens: int64 not null>>
+   example row: {'session': {'id': 'c06f998a-63ff-4f3f-b543-69de335f1c23'}, 'entry_index': 17, 'parsed': True, 'raw': nan, 'data': {'id': '33e2ab36-8aaf-4bab-b862-5ababc646fb9', 'agentId': None, 'callId': None, 'choices': array([{'content_filter_results': None, 'delta': {'content': '\ndiff --git a/home/runner/work/Aniraku-App/Aniraku-App/README.md b/home/runner/work/Aniraku-App/Aniraku-App/README.md\nindex 0000000..0000000 100644\n--- a/home/runner/work/Aniraku-App/Aniraku-App/README.md\n+++ b/home/runner/work/Aniraku-App/Aniraku-App/README.md\n@@ -1,68 +1,68 @@\n <p align="center">\n   <img src="./assets/ima...
+   example row: {'session': {'id': 'c06f998a-63ff-4f3f-b543-69de335f1c23'}, 'entry_index': 18, 'parsed': True, 'raw': nan, 'data': {'id': '33e2ab36-8aaf-4bab-b862-5ababc646fb9', 'agentId': None, 'callId': None, 'choices': array([{'content_filter_results': None, 'delta': {'content': "## copilot/updatereadme-orion-badge...origin/copilot/updatereadme-orion-badge\n* remote origin\n  Fetch URL: http://localhost:26831/Aniraku/Aniraku-App\n  Push  URL: http://localhost:26831/Aniraku/Aniraku-App\n  HEAD branch: main\n  Remote branch:\n    copilot/updatereadme-orion-badge tracked\n  Local branch configured for 'git pu...
+   example row: {'session': {'id': 'c06f998a-63ff-4f3f-b543-69de335f1c23'}, 'entry_index': 19, 'parsed': True, 'raw': nan, 'data': {'id': 'daf5fa88-93cf-4a72-a9cd-aef877d8ab4b', 'agentId': None, 'callId': None, 'choices': array([{'content_filter_results': None, 'delta': {'content': '', 'copilot_annotations': None, 'encrypted_content': None, 'padding': None, 'phase': None, 'reasoning_opaque': None, 'reasoning_text': None, 'role': 'assistant', 'tool_calls': array([{'function_name': 'bash', 'function_arguments': '{"command":"cd /home/runner/work/Aniraku-App/Aniraku-App && git branch -a","description":"List local...
+
+time-like columns: []
+
+Done. Send inspect_report.txt back.

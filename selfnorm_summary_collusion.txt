@@ -1,0 +1,29 @@
+
+==============================================================================
+collusion.wiki (agents behind the Hugging Face incident) - grouped by editing agent
+==============================================================================
+   collusion_revisions.jsonl.gz: rows 14,591; fields ['rev_id', 'page_id', 'page_key', 'wiki', 'name', 'seq', 'rcs_rev', 'rcs_path', 'body', 'body_len', 'body_sha256', 'lines', 'diff_base', 'diff_base_reason', 'hunks', 'label', 'ip16', 'time', 'time_grade', 'winning_clock', 'uncertainty_seconds', 'request_time', 'success_time', 'recent_changes_time', 'write_date']
+   first row (truncated): {'rev_id': 'dorfwiki~AgentDataUSAProbeFebX2@1', 'page_id': 'dorfwiki/AgentDataUSAProbeFebX2', 'page_key': 'dorfwiki~AgentDataUSAProbeFebX2', 'wiki': 'dorfwiki', 'name': 'AgentDataUSAProbeFebX2', 'seq': '1', 'rcs_rev': '1.1', 'rcs_path': 'dorfwiki_page/page/A/AgentDataUSAProbeFebX2.txt_r', 'body': 'Beschreibe hier die neue Seite.', 'body_len': '31', 'body_sha256': '19cf2b672ce94d83348d8975e7927d293a5fda6eda7349872eb0f9d83e65e8d6', 'lines': '1', 'diff_base': 'None', 'diff_base_reason': 'page_created', 'hunks': "[{'op': 'insert', 'a0': 0, 'a1': 0, 'b0': 0, 'b1': 1}]", 'label': 'DataResearcherAlpha', 'ip16': '172.184', 'time': '2026-06-22T08:45:55Z', 'time_grade': 'write_date', 'winning_clock': 'revision.pref_ts', 'uncertainty_seconds': '1', 'request_time': 'None', 'success_time': 'None', 'recent_changes_time': 'None', 'write_date': '2026-06-22T08:45:55Z', 'archived_at': '2026-06-22T08:45:55Z', 'request_action': 'None', 'change_summary': 'None', 'related_event_id': 'None', 'relation_type': 'None', 'round_id': 'None', 'body_encoding': 'ascii'}
+   using time=time, actor=label; actors 1,771; gaps (s) n=11,488 p5=2.00 p25=12.00 p50=143.00 p75=1075.25 p95=22767.50
+   agents with >= 20 gaps: 88; edits per agent n=1,771 p50=3.00 p90=12.00 p99=55.00
+   their gaps (s): n=4,892 p5=1.00 p25=4.00 p50=18.50 p75=160.00 p95=3260.80
+   raw: called human-steered 89.8% of 88 agents; pi_hat n=88 p50=0.68 p90=1.00
+   normalised v2: called human-steered 90.9% of 88 agents; pi_hat n=88 p50=0.37 p90=0.58
+   caution: a wiki sees only the slice of each agent's actions that touch it (thinning); see the report
+
+==============================================================================
+Schedules vs humans: clock-locking and daily rhythm (same tests on agents and on humans)
+==============================================================================
+   Humans sleep, so their activity bunches into part of the day (daily rhythm, long empty arc).
+   Scheduled agents act on a clock (clock-locking) and/or at any hour (no empty arc).
+   collusion.wiki agents (edit times): actors 88; events per actor n=88 p50=31.00 p90=87.80; span (days) n=88 p50=0.85 p90=6.27
+      clock-locked (cron-like) at p<=0.05: 11.4%; typical period of those: n=10 p25=1132.09 p50=8072.11 p75=20222.06 s
+      spanning >= 3 days: 37; daily rhythm (Rayleigh p<=0.05): 97.3%; longest empty arc of the day (h) n=37 p25=8.38 p50=12.09 p75=16.84; empty arc longer than chance (p<=0.05): 100.0%
+   developers with >= 20 prompts over >= 3 days: 289 (testing a random 150)
+   SWE-chat developers (human prompts): actors 150; events per actor n=150 p50=135.00 p90=739.30; span (days) n=150 p50=31.33 p90=154.99
+      clock-locked (cron-like) at p<=0.05: 18.7%; typical period of those: n=28 p25=14459.38 p50=18737.66 p75=20391.10 s
+      spanning >= 3 days: 150; daily rhythm (Rayleigh p<=0.05): 94.0%; longest empty arc of the day (h) n=150 p25=5.75 p50=8.57 p75=10.37; empty arc longer than chance (p<=0.05): 99.3%
+   reading: if agents lack the human daily rhythm (or are clock-locked) while developers show it,
+   these signals separate scheduled agents from humans where pause length alone fails.
+
+Done. Send selfnorm_summary_collusion.txt back.

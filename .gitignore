@@ -1,0 +1,6 @@
+data/
+data_raw/
+__pycache__/
+.venv/
+*.parquet
+.env

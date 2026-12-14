@@ -1,0 +1,354 @@
+python 3.12.14, pandas 3.1.2, pyarrow 26.0.1
+
+==============================================================================
+SWE-chat: conversations.parquet (selected columns, read remotely)
+==============================================================================
+total rows: 11,607,572; row groups: 1161
+schema:
+   turn_id: large_string
+   session_id: large_string
+   checkpoint_pk: large_string
+   repo_id: large_string
+   user_id: large_string
+   turn_number: int64
+   conversation_turn_number: double
+   source_entry_uuid: large_string
+   response_id: large_string
+   content_block_index: int64
+   role: large_string
+   turn_type: large_string
+   is_conversational: bool
+   content: large_string
+   model: large_string
+   timestamp: timestamp[us, tz=UTC]
+   input_tokens: int64
+   output_tokens: int64
+   cache_creation_input_tokens: int64
+   cache_read_input_tokens: int64
+   is_continuation: bool
+   is_first_turn: bool
+   word_count: int64
+   char_count: int64
+   tool_name: large_string
+   tool_call_id: large_string
+   file_path: large_string
+   command: large_string
+   pattern: large_string
+   tool_input_json: large_string
+   category: large_string
+   bash_category: large_string
+   orchestration_kind: large_string
+   queue_op_subtype: large_string
+   agent: large_string
+   strategy: large_string
+   language: large_string
+   prompt_intent: large_string
+   prompt_pushback: large_string
+
+reading columns ['session_id', 'repo_id', 'turn_number', 'role', 'turn_type', 'tool_name', 'category', 'bash_category', 'orchestration_kind', 'model', 'input_tokens', 'output_tokens', 'timestamp'] from 3 row groups
+sample rows: 30,000; sessions: 97
+
+counts of role (top 15):
+   assistant                                     9,504
+   tool_use                                      7,012
+   tool_result                                   6,990
+   metadata                                      5,552
+   user                                          942
+
+counts of turn_type (top 15):
+   tool_use                                      7,012
+   tool_result                                   6,990
+   assistant_thinking                            6,670
+   progress                                      3,170
+   assistant_response                            2,834
+   file_snapshot                                 1,153
+   system_event                                  986
+   user_prompt                                   801
+   summary                                       170
+   system_injected                               141
+   queue_operation                               68
+   other:gemini_empty_content_block              4
+   other:gemini:info                             1
+
+counts of tool_name (top 15):
+   nan                                           15,998
+   Bash                                          3,682
+   Read                                          3,494
+   Edit                                          3,318
+   Grep                                          2,002
+   TodoWrite                                     742
+   Task                                          178
+   Write                                         176
+   Glob                                          140
+   Skill                                         38
+   mcp__linear-server__create_issue              38
+   TaskOutput                                    32
+   mcp__linear-server__create_comment            26
+   WebFetch                                      22
+   mcp__linear-server__get_issue                 22
+
+counts of category (top 15):
+   nan                                           15,998
+   Action                                        7,185
+   Research                                      5,673
+   Other                                         934
+   Orchestration                                 210
+
+counts of bash_category (top 15):
+   nan                                           26,312
+   other                                         2,402
+   test/build                                    495
+   git                                           392
+   file ops                                      362
+   package manager                               37
+
+counts of model (top 15):
+   claude-opus-4-5-20251101                      14,128
+   nan                                           13,509
+   claude-sonnet-4-5-20250929                    2,299
+   claude-haiku-4-5-20251001                     49
+   <synthetic>                                   15
+
+rows with parseable timestamp: 95.5%  (example: NaT)
+negative gaps when ordered by turn_number: 0.25%; exactly zero: 1.21%
+all gaps (s): n=27482 p5=0.02 p25=0.37 med=1.00 p75=3.55 p95=9.04
+gaps by transition (prev -> next), top 15:
+   tool_result:tool_result            -> assistant:assistant_thinking       n=5855 p5=2.60 p25=3.17 med=3.75 p75=4.86 p95=9.21
+   tool_use:tool_use                  -> tool_result:tool_result            n=5694 p5=0.03 p25=0.10 med=0.26 p75=0.61 p95=13.65
+   assistant:assistant_thinking       -> tool_use:tool_use                  n=4036 p5=0.43 p25=0.68 med=0.99 p75=1.95 p95=5.57
+   assistant:assistant_thinking       -> assistant:assistant_response       n=2621 p5=0.17 p25=0.40 med=0.63 p75=1.58 p95=7.30
+   metadata:progress                  -> metadata:progress                  n=2442 p5=0.00 p25=0.22 med=1.00 p75=1.47 p95=5.88
+   assistant:assistant_response       -> tool_use:tool_use                  n=2155 p5=0.42 p25=0.68 med=0.99 p75=2.19 p95=8.49
+   tool_use:tool_use                  -> tool_use:tool_use                  n=702 p5=0.36 p25=0.56 med=0.80 p75=1.30 p95=5.32
+   user:user_prompt                   -> assistant:assistant_thinking       n=667 p5=3.48 p25=4.39 med=5.88 p75=8.81 p95=20.04
+   metadata:file_snapshot             -> user:user_prompt                   no data
+   tool_result:tool_result            -> tool_result:tool_result            n=617 p5=0.00 p25=0.00 med=0.08 p75=0.35 p95=5.37
+   metadata:system_event              -> metadata:file_snapshot             no data
+   metadata:file_snapshot             -> tool_result:tool_result            no data
+   metadata:system_event              -> metadata:system_event              n=360 p5=0.00 p25=0.00 med=0.00 p75=0.00 p95=4.58
+   tool_use:tool_use                  -> metadata:file_snapshot             no data
+   assistant:assistant_response       -> metadata:system_event              n=309 p5=0.16 p25=0.36 med=0.63 p75=1.00 p95=1.48
+
+A5 first look: corr(log tokens, log gap) on rows with tokens > 0: 0.013 (n=6959)
+
+sample session 2026-01-05-569aed7b-6ead-4790-a3fe-c7028466112c (first 40 rows):
+ turn_number                           _ts  gap_s        role          turn_type tool_name bash_category  output_tokens
+           0                           NaT    NaN    metadata      file_snapshot       NaN           NaN              0
+           1 2026-01-05 17:35:47.300+00:00    NaN        user        user_prompt       NaN           NaN              0
+           2 2026-01-05 17:35:52.620+00:00  5.320   assistant assistant_thinking       NaN           NaN            186
+           3 2026-01-05 17:35:52.796+00:00  0.176   assistant assistant_response       NaN           NaN              0
+           4 2026-01-05 17:35:53.558+00:00  0.762    tool_use           tool_use      Grep           NaN              0
+           5 2026-01-05 17:35:53.951+00:00  0.393 tool_result        tool_result      Grep           NaN              0
+           6 2026-01-05 17:35:58.906+00:00  4.955   assistant assistant_thinking       NaN           NaN              3
+           7 2026-01-05 17:35:59.460+00:00  0.554    tool_use           tool_use      Read           NaN              0
+           8 2026-01-05 17:35:59.595+00:00  0.135 tool_result        tool_result      Read           NaN              0
+           9 2026-01-05 17:36:07.701+00:00  8.106   assistant assistant_thinking       NaN           NaN              3
+          10 2026-01-05 17:36:10.210+00:00  2.509   assistant assistant_response       NaN           NaN              0
+          11 2026-01-05 17:36:10.682+00:00  0.472    metadata       system_event       NaN           NaN              0
+          12                           NaT    NaN    metadata      file_snapshot       NaN           NaN              0
+          13 2026-01-05 17:40:03.953+00:00    NaN        user        user_prompt       NaN           NaN              0
+          14 2026-01-05 17:40:07.981+00:00  4.028   assistant assistant_thinking       NaN           NaN           1523
+          15 2026-01-05 17:40:08.569+00:00  0.588   assistant assistant_response       NaN           NaN              0
+          16 2026-01-05 17:40:21.406+00:00 12.837    tool_use           tool_use      Edit           NaN              0
+          17                           NaT    NaN    metadata      file_snapshot       NaN           NaN              0
+          18 2026-01-05 18:03:46.316+00:00    NaN tool_result        tool_result      Edit           NaN              0
+          19 2026-01-05 18:03:49.906+00:00  3.590   assistant assistant_thinking       NaN           NaN           1518
+          20 2026-01-05 18:03:50.162+00:00  0.256   assistant assistant_response       NaN           NaN              0
+          21 2026-01-05 18:04:06.863+00:00 16.701    tool_use           tool_use      Edit           NaN              0
+          22 2026-01-05 18:04:06.899+00:00  0.036 tool_result        tool_result      Edit           NaN              0
+          23 2026-01-05 18:04:08.876+00:00  1.977   assistant assistant_thinking       NaN           NaN            137
+          24 2026-01-05 18:04:09.437+00:00  0.561   assistant assistant_response       NaN           NaN              0
+          25 2026-01-05 18:04:10.755+00:00  1.318    tool_use           tool_use      Bash    test/build              0
+          26 2026-01-05 18:04:15.125+00:00  4.370 tool_result        tool_result      Bash         other              0
+          27 2026-01-05 18:04:17.188+00:00  2.063   assistant assistant_thinking       NaN           NaN              1
+          28 2026-01-05 18:04:17.839+00:00  0.651    tool_use           tool_use      Bash         other              0
+          29 2026-01-05 18:04:20.153+00:00  2.314 tool_result        tool_result      Bash         other              0
+          30 2026-01-05 18:04:22.425+00:00  2.272   assistant assistant_thinking       NaN           NaN              1
+          31 2026-01-05 18:04:24.458+00:00  2.033   assistant assistant_response       NaN           NaN              0
+
+==============================================================================
+SWE-chat: sessions.parquet and repositories.parquet
+==============================================================================
+
+sessions.parquet: 17,968 rows
+   session_id: large_string
+   viewer_url_entireio: large_string
+   viewer_url_hf: large_string
+   repo_id: large_string
+   owner_id: large_string
+   user_id: large_string
+   checkpoint_ids: large_string
+   canonical_checkpoint_pk: large_string
+   agent: large_string
+   strategy: large_string
+   branch: large_string
+   created_at: timestamp[ns, tz=UTC]
+   cli_version: large_string
+   files_touched: large_string
+   files_touched_count: int64
+   checkpoints_count: int64
+   input_tokens: int64
+   output_tokens: int64
+   cache_creation_tokens: int64
+   cache_read_tokens: int64
+   api_call_count: int64
+   has_subagent_tokens: bool
+   subagent_input_tokens: int64
+   subagent_output_tokens: int64
+   subagent_cache_creation_tokens: int64
+   subagent_cache_read_tokens: int64
+   subagent_api_call_count: int64
+   agent_turn_id: large_string
+   agent_lines: double
+   human_added: double
+   human_modified: double
+   human_removed: double
+   total_committed: double
+   agent_percentage: double
+   transcript_identifier_at_start: large_string
+   transcript_path: large_string
+   tool_call_count: double
+   unique_tools_count: double
+   research_count: double
+   action_count: double
+   first_write_position: double
+   duration_seconds: double
+   turn_count: double
+   prompt_count: int64
+   content_hash: large_string
+   user_persona: large_string
+   session_success: large_string
+   compact_transcript_delta_only: bool
+   model: large_string
+   kind: large_string
+   checkpoint_transcript_start: double
+   context_tokens: double
+   context_window_size: double
+   review_skills: large_string
+   review_prompt: large_string
+   summary_intent: large_string
+   summary_outcome: large_string
+   summary_learnings: large_string
+   summary_friction: large_string
+   summary_open_items: large_string
+   agent_removed: double
+   total_lines_changed: double
+   attribution_metric_version: double
+   attribution_binary_files_changed: double
+   attribution_binary_files_removed: double
+   attribution_type: large_string
+   attribution_branch: large_string
+   prompt_attributions: large_string
+   agents: large_string
+   commit_tree_hash: large_string
+   steps_count: double
+   session_started_at: large_string
+   session_ended_at: large_string
+   agent_percentage: {'count': 15280.0, 'mean': 56.51760194102803, 'std': 45.25597482668337, 'min': 0.0, '25%': 0.12449514380096846, '50%': 81.57248157248156, '75%': 100.0, 'max': 100.0}
+   human_added: {'count': 15280.0, 'mean': 28019.09469895288, 'std': 718997.2308500805, 'min': 0.0, '25%': 0.0, '50%': 0.0, '75%': 174.0, 'max': 35270345.0}
+   session_started_at: {'count': 17968, 'unique': 3, 'top': '', 'freq': 17966}
+   session_ended_at: {'count': 17968, 'unique': 3, 'top': '', 'freq': 17966}
+
+repositories.parquet: 707 rows
+   repo_id: large_string
+   owner_id: large_string
+   name: large_string
+   url: large_string
+   is_fork: bool
+   settings: large_string
+   num_checkpoints: int64
+   num_sessions: int64
+   num_commits: int64
+   num_contributors_in_dataset: int64
+   total_additions_in_dataset: int64
+   total_deletions_in_dataset: int64
+   total_repo_commits_ever: int64
+   total_repo_additions_ever: int64
+   total_repo_deletions_ever: int64
+   total_agent_commits_ever: int64
+   total_agent_additions_ever: int64
+   total_agent_deletions_ever: int64
+   last_scraped_at: timestamp[us, tz=UTC]
+   license_type: large_string
+   checkpoints_repo: large_string
+   repo_github_metadata: large_string
+   repo_type_domain: large_string
+   repo_type_audience: large_string
+
+==============================================================================
+Trace Commons: Claude Code sessions
+==============================================================================
+sessions per harness: {'claude_code': 28, 'cursor': 1}
+
+sessions/claude_code/07b57159-218e-4330-a64e-0ec4b4355056.jsonl: 682 events, with timestamp: 551
+   event types: {'assistant': 286, 'user': 193, 'file-history-snapshot': 49, 'last-prompt': 41, 'ai-title': 41, 'queue-operation': 40, 'attachment': 32}
+   gaps (s): n=550 p5=0.00 p25=0.91 med=2.40 p75=3.87 p95=21.22
+   top-level keys of first event: ['type', 'operation', 'timestamp', 'sessionId']
+
+sessions/claude_code/09d9abe9-0a02-4bd1-8129-3b864695079d.jsonl: 624 events, with timestamp: 507
+   event types: {'assistant': 258, 'user': 170, 'queue-operation': 44, 'ai-title': 41, 'last-prompt': 40, 'file-history-snapshot': 36, 'attachment': 35}
+   gaps (s): n=506 p5=0.00 p25=0.09 med=1.10 p75=3.36 p95=13.52
+   top-level keys of first event: ['type', 'operation', 'timestamp', 'sessionId']
+
+sessions/claude_code/0ca72c0c-ac42-400a-8ca6-cc31a787225f.jsonl: 93 events, with timestamp: 75
+   event types: {'assistant': 40, 'user': 26, 'ai-title': 7, 'file-history-snapshot': 6, 'attachment': 5, 'last-prompt': 5, 'queue-operation': 4}
+   gaps (s): n=74 p5=0.00 p25=0.41 med=1.64 p75=2.95 p95=15.42
+   top-level keys of first event: ['type', 'operation', 'timestamp', 'sessionId']
+
+==============================================================================
+AgentLogs: agent_session_logs nested per-step fields
+==============================================================================
+agent_session_logs files: 505
+rows: 31,136; sessions: 269
+   created: non-null 74.9%, example 2026-08-18 06:18:26
+   kind: non-null 0.0%, example model_call_failure
+   role: non-null 25.1%, example tool
+   model: non-null 72.8%, example unknown
+   performedBy: non-null 0.0%, example None
+   turn: non-null 0.0%, example 1.0
+   modelCallDurationMs: non-null 0.0%, example 0.0
+   time_in_ms: non-null 0.3%, example 8916.0
+   completion_tokens: non-null 27.5%, example 366.0
+   tool_event: non-null 0.0%, example tool_call_executed
+
+counts of kind (top 10): {nan: 31131, 'model_call_failure': 5}
+
+counts of role (top 10): {nan: 23334, 'tool': 7469, 'user': 333}
+
+counts of performedBy (top 10): {nan: 31136}
+
+counts of tool_event (top 10): {nan: 31125, 'tool_call_executed': 11}
+
+counts of model (top 10): {'claude-sonnet-4': 9176, nan: 8477, 'claude-sonnet-4.5': 5743, 'unknown': 4077, 'claude-sonnet-4.6': 1366, 'Claude Sonnet 4.5': 923, 'gpt-5.3-codex': 858, 'claude-haiku-4.5': 247, 'claude-sonnet-4-6': 191, 'claude-opus-4.6': 40}
+
+rows with parseable created: 74.9%  (example: 2026-05-06 18:38:22)
+negative gaps when ordered by entry_index: 0.25%; exactly zero: 4.50%
+all gaps (s): n=15750 p5=0.00 p25=2.00 med=4.00 p75=8.00 p95=18.00
+
+!! agentlogs failed: TypeError: sequence item 0: expected str instance, float found
+otna().any() else [])
+  File "/home/mahi/attrib/01b_inspect.py", line 77, in gap_report
+    df["kind"] = df[kind_cols].astype(str).agg(":".join, axis=1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mahi/attrib/.venv/lib/python3.12/site-packages/pandas/core/frame.py", line 15015, in aggregate
+    result = op.agg()
+             ^^^^^^^^
+  File "/home/mahi/attrib/.venv/lib/python3.12/site-packages/pandas/core/apply.py", line 1127, in agg
+    result = self.obj.apply(self.func, axis, args=self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mahi/attrib/.venv/lib/python3.12/site-packages/pandas/core/frame.py", line 15427, in apply
+    return op.apply().__finalize__(self, method="apply")
+           ^^^^^^^^^^
+  File "/home/mahi/attrib/.venv/lib/python3.12/site-packages/pandas/core/apply.py", line 1106, in apply
+    return self.apply_standard()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mahi/attrib/.venv/lib/python3.12/site-packages/pandas/core/apply.py", line 1334, in apply_standard
+    results, res_index = self.apply_series_generator()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mahi/attrib/.venv/lib/python3.12/site-packages/pandas/core/apply.py", line 1350, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, float found
+
+
+Done. Send inspect_report_b.txt back.

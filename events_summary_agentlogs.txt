@@ -1,0 +1,52 @@
+python 3.12.14, pandas 3.1.2, pyarrow 26.0.1
+
+==============================================================================
+AgentLogs (Copilot cloud agent, 1-second timestamps)
+==============================================================================
+using 17 of 505 shards (1.99 GB), spread across the dataset
+   shard 1/17
+   shard 11/17
+rows: 2,550,000; sessions: 20,526; with time: 69.0%
+   rows with role=tool that have their own time: 0.0%
+   rows with role=user that have their own time: 0.0%
+   after filling from neighbouring rows: with time 100.0%
+role counts: {nan: 1760045, 'tool': 758292, 'user': 31663}
+
+[AgentLogs] gaps: 741,134  sessions: 16,966
+   negative gaps: 0.00%   zero gaps: 13.39%
+   label A:  99.3%  gap_s  n= 736,274  p5=    0.00  p25=    2.00  med=    5.00  p75=   10.00  p95=    34.00
+   label H:   0.7%  gap_s  n=   4,860  p5=    2.00  p25=    6.00  med=   10.00  p75=   20.00  p95=   142.00
+   H only, human_wait_s (idle before the prompt): n=   4,860  p5=    0.00  p25=    0.00  med=    0.00  p75=    0.00  p95=     0.00
+   A only, first response after previous action:  n= 736,274  p5=   -0.00  p25=    0.00  med=    1.00  p75=    3.00  p95=    23.00
+   A gaps by risk of next action (0 read / 1 local change / 2 outside effect):
+      risk 0: no data
+      risk 1: n= 736,274  p5=    0.00  p25=    2.00  med=    5.00  p75=   10.00  p95=    34.00
+      risk 2: no data
+   by model:
+      Claude Haiku 4.5       H share  3.0%  A gaps n=     226  p5=    0.00  p25=    1.00  med=    2.00  p75=    4.00  p95=    25.00
+      Claude Sonnet 4        H share  0.1%  A gaps n=   1,681  p5=    2.00  p25=    8.00  med=    9.00  p75=   12.00  p95=    31.00
+      Claude Sonnet 4.5      H share  0.4%  A gaps n=  57,751  p5=    1.00  p25=    3.00  med=    8.00  p75=   11.00  p95=    29.00
+      Claude Sonnet 4.5 (Pre H share  0.2%  A gaps n=   1,620  p5=    1.00  p25=    8.00  med=   11.00  p75=   16.00  p95=    34.05
+      capi-eus2-paygo-gpt-53 H share  0.0%  A gaps n=      88  p5=    0.00  p25=    0.00  med=    1.00  p75=    6.00  p95=    10.95
+      claude-haiku-4-5-20251 H share  2.0%  A gaps n=     827  p5=    0.00  p25=    1.00  med=    3.00  p75=    6.00  p95=    13.70
+      claude-haiku-4.5       H share  1.4%  A gaps n=  15,502  p5=    0.00  p25=    1.00  med=    2.00  p75=    4.00  p95=    19.00
+      claude-opus-4-6        H share  0.8%  A gaps n=     855  p5=    0.00  p25=    1.00  med=    3.00  p75=    7.00  p95=    34.30
+      claude-opus-4-7        H share  0.2%  A gaps n=   1,873  p5=    1.00  p25=    3.00  med=    5.00  p75=   11.00  p95=    42.40
+      claude-opus-4.5        H share  0.5%  A gaps n=  19,846  p5=    1.00  p25=    4.00  med=    8.00  p75=   12.00  p95=    42.00
+      claude-opus-4.6        H share  1.1%  A gaps n=  38,173  p5=    0.00  p25=    2.00  med=    5.00  p75=    9.00  p95=    36.00
+      claude-opus-4.7        H share  0.7%  A gaps n=   5,721  p5=    2.00  p25=    4.00  med=    6.00  p75=   12.00  p95=    42.00
+      claude-opus-5          H share  0.0%  A gaps n=      24  p5=    1.00  p25=    2.75  med=    4.00  p75=    8.25  p95=    21.40
+      claude-sonnet-4        H share  0.4%  A gaps n=   6,611  p5=    1.00  p25=    7.00  med=    9.00  p75=   13.00  p95=    33.00
+      claude-sonnet-4-5-2025 H share  0.3%  A gaps n=   6,742  p5=    0.00  p25=    1.00  med=    4.00  p75=    7.00  p95=    31.00
+      claude-sonnet-4-6      H share  0.4%  A gaps n=  13,331  p5=    0.00  p25=    3.00  med=    5.00  p75=   10.00  p95=    43.00
+      claude-sonnet-4.5      H share  0.5%  A gaps n= 138,083  p5=    1.00  p25=    3.00  med=    7.00  p75=   11.00  p95=    31.00
+      claude-sonnet-4.6      H share  0.6%  A gaps n= 144,689  p5=    1.00  p25=    3.00  med=    5.00  p75=   10.00  p95=    43.00
+      claude-sonnet-5        H share  1.9%  A gaps n=      52  p5=    0.00  p25=    1.00  med=    3.00  p75=    4.00  p95=    14.00
+      gpt-5.1-codex-max      H share  1.6%  A gaps n=   3,097  p5=    0.00  p25=    0.00  med=    0.00  p75=    0.00  p95=   100.00
+      gpt-5.2-codex          H share  1.1%  A gaps n=   4,239  p5=    0.00  p25=    0.00  med=    0.00  p75=    1.00  p95=   100.00
+      gpt-5.3-codex          H share  0.4%  A gaps n=  18,501  p5=    0.00  p25=    2.00  med=    5.00  p75=    9.00  p95=    39.00
+      gpt-5.4-2026-03-05     H share  0.3%  A gaps n=  16,854  p5=    0.00  p25=    1.00  med=    5.00  p75=   10.00  p95=    45.00
+      gpt-5.5-2026-04-23     H share  0.8%  A gaps n=   1,055  p5=    0.00  p25=    3.00  med=    7.00  p75=   12.00  p95=    39.30
+      unknown                H share  0.8%  A gaps n= 238,577  p5=    0.00  p25=    0.00  med=    4.00  p75=    7.00  p95=    31.00
+
+Done. Send events_summary.txt back.

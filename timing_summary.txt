@@ -1,0 +1,126 @@
+python 3.12.14, pandas 3.1.2
+
+==============================================================================
+Data after relabelling
+==============================================================================
+gaps 1,947,007; sessions 14,493
+   train: A 92.6%, H 4.8%, D 2.7%  (gaps 1,275,928)
+   test: A 92.6%, H 5.5%, D 1.9%  (gaps 671,079)
+   moved A->H (AskUserQuestion): 7,602;  A->D (delegation): 46,977
+
+==============================================================================
+A2  Gap model: f_A per harness, f_H and f_D (Gaussian mixtures on log gap)
+==============================================================================
+   f_A[Claude Code]: 796,205 train gaps, 6 components
+   f_A[Codex]: 229,278 train gaps, 5 components
+   f_A[Pi]: 150,206 train gaps, 5 components
+   f_H: 60,994 gaps, 6 components;  f_D: 33,896 gaps, 5 components
+   train A gaps (s): n=1,181,038 p5=0.00 p25=3.56 p50=6.83 p75=13.86 p95=51.42
+   train H gaps (s): n=60,994 p5=19.29 p25=71.64 p50=180.68 p75=530.29 p95=7627.89
+   train D gaps (s): n=33,896 p5=1.41 p25=7.34 p50=41.86 p75=190.99 p95=636.89
+   shape A vs H: Anderson-Darling stat 4188.4;  KS D = 0.800
+   shape A vs D: Anderson-Darling stat 1392.7;  KS D = 0.443
+   shape D vs H: Anderson-Darling stat 1199.6;  KS D = 0.388
+
+==============================================================================
+A2  Gap-level separation (test split, harness-specific f_A)
+==============================================================================
+   AUC A vs H (higher llr = more human-like): 0.962
+   AUC A vs D (higher llr = more human-like): 0.776
+   AUC D vs H (higher llr = more human-like): 0.755
+   share of A gaps scored human-like (llr > 0): 11.0%
+   share of H gaps scored human-like (llr > 0): 92.3%
+   share of D gaps scored human-like (llr > 0): 52.0%
+   -> the D row is the sub-agent confound: how often a delegation wait looks like a human pause
+
+==============================================================================
+A2b Burstiness B = (sd - mean)/(sd + mean) of A gaps per session (-1 periodic, 0 Poisson, ->1 bursty)
+==============================================================================
+   autonomous sessions: n=2,979 p5=-0.36 p25=-0.10 p50=0.08 p75=0.26 p95=0.50
+   steered sessions:    n=10,799 p5=-0.18 p25=0.07 p50=0.25 p75=0.43 p95=0.71
+
+==============================================================================
+A3  Session-level test: mixture likelihood ratio and Wald SPRT
+==============================================================================
+
+   pi (share of human gaps in steered training sessions) = 0.088
+
+   [observer sees delegation and drops D gaps] test sessions with >= 20 gaps: 4,222 (steered 3,571, autonomous 651)
+   session AUC (total evidence): 0.824
+   SPRT (alpha = beta = 0.05): detects steering in 55.4% of steered sessions; false alarm on 6.3% of autonomous sessions (Wilson 95% CI 4.7%-8.4%)
+   SPRT crossed a threshold before the session ended: 69.6%
+   correct steered decisions: gaps needed n=1,549 p25=17.00 p50=30.00 p75=51.00;  wall-clock (s) n=1,549 p25=1913.97 p50=3604.14 p75=7920.14
+   correct autonomous decisions: gaps needed n=253 p25=34.00 p50=35.00 p75=37.00;  wall-clock (s) n=253 p25=115.60 p50=183.43 p75=269.72
+   steered: gaps from first human gap to detection n=1,549 p25=4.00 p50=15.00 p75=34.00
+
+   [naive observer keeps D gaps] test sessions with >= 20 gaps: 4,257 (steered 3,596, autonomous 661)
+   session AUC (total evidence): 0.838
+   SPRT (alpha = beta = 0.05): detects steering in 59.1% of steered sessions; false alarm on 7.7% of autonomous sessions (Wilson 95% CI 5.9%-10.0%)
+   SPRT crossed a threshold before the session ended: 70.2%
+   correct steered decisions: gaps needed n=1,691 p25=17.00 p50=29.00 p75=49.00;  wall-clock (s) n=1,691 p25=1706.58 p50=3099.26 p75=6243.33
+   correct autonomous decisions: gaps needed n=243 p25=34.00 p50=35.00 p75=37.00;  wall-clock (s) n=243 p25=114.57 p50=171.50 p75=259.80
+   steered: gaps from first human gap to detection n=1,691 p25=3.00 p50=14.00 p75=32.00
+
+   Precision at realistic base rates (PPV = s*pi / (s*pi + (1-c)(1-pi))), using SPRT rates:
+      share of steered sessions    1%: precision 8.2%
+      share of steered sessions    5%: precision 31.7%
+      share of steered sessions   10%: precision 49.4%
+      share of steered sessions   25%: precision 74.6%
+      share of steered sessions   50%: precision 89.8%
+
+==============================================================================
+A3  Early warning: accuracy using only the first k gaps (test split)
+==============================================================================
+   k=   5: detect steering 24.0% (sessions steered at any point) | 76.7% (human already in the first k gaps) | false alarm 4.8% | n=3995+1039
+   k=  10: detect steering 38.2% (sessions steered at any point) | 78.2% (human already in the first k gaps) | false alarm 6.4% | n=3902+907
+   k=  20: detect steering 41.9% (sessions steered at any point) | 64.7% (human already in the first k gaps) | false alarm 5.8% | n=3571+651
+   k=  40: detect steering 47.9% (sessions steered at any point) | 60.6% (human already in the first k gaps) | false alarm 6.5% | n=2973+248
+   k=  80: detect steering 54.8% (sessions steered at any point) | 60.3% (human already in the first k gaps) | false alarm 9.1% | n=1993+55
+   k= 160: detect steering 65.0% (sessions steered at any point) | 66.3% (human already in the first k gaps) | false alarm 16.7% | n=1080+6
+
+==============================================================================
+A1  Clock-locking: are actions tied to an absolute schedule (cron-like)? Periods 10 s - 1 h
+==============================================================================
+   statistic: max over f of n * Rayleigh R^2 (FFT of event train); null = gaps shuffled, which keeps
+   the gap distribution but lets timing drift like a self-paced sleep loop. A regular sleep loop is
+   therefore NOT flagged here by design; it shows up in A2 (narrow f_A) and burstiness B near -1.
+   real sessions (null check): 100 sessions, flagged periodic at p<=0.05: 9.0% (should be about 5%)  [9s]
+   cron-like agent T=   60s jitter sd=   1s (30% ticks skipped, 40 actions): detected 100%
+   cron-like agent T=   60s jitter sd=   5s (30% ticks skipped, 40 actions): detected 100%
+   cron-like agent T=   60s jitter sd=  15s (30% ticks skipped, 40 actions): detected 5%
+   cron-like agent T=   60s jitter sd=  30s (30% ticks skipped, 40 actions): detected 0%
+   cron-like agent T=  300s jitter sd=   1s (30% ticks skipped, 40 actions): detected 70%
+   cron-like agent T=  300s jitter sd=   5s (30% ticks skipped, 40 actions): detected 72%
+   cron-like agent T=  300s jitter sd=  15s (30% ticks skipped, 40 actions): detected 100%
+   cron-like agent T=  300s jitter sd=  30s (30% ticks skipped, 40 actions): detected 100%
+   sleep-loop agent T=   60s (drifting, no absolute clock): flagged 5% (expected ~5%: by design)
+   sleep-loop agent T=  300s (drifting, no absolute clock): flagged 0% (expected ~5%: by design)
+   burstiness of a sleep-loop agent: B = -0.86 (periodic -> near -1)
+
+==============================================================================
+A4  Latency-risk coupling: does the gap depend on the risk of the next action?
+==============================================================================
+   A gap_s: MI = 0.0299 nats (permutation p = 0.020); median by risk {0: 4.31, 1: 7.7, 2: 6.63}
+   H gap_s: MI = 0.0034 nats (permutation p = 0.020); median by risk {0: 186.5, 1: 185.28, 2: 155.83}
+   H human_wait_s: MI = 0.0098 nats (permutation p = 0.020); median by risk {0: 117.14, 1: 104.38, 2: 104.38}
+
+==============================================================================
+A5a Approval wait: Edit/Write results that take long to come back
+==============================================================================
+   Edit/Write run instantly, so a long wait for their result is almost surely a person approving it.
+   share of Edit/Write followed by a wait > 10s: 2.75%
+   share of Edit/Write followed by a wait > 60s: 1.01%
+   by harness (wait > 10s): {'Agent': 0.176, 'unknown': 0.1129, 'Claude Code': 0.027, 'Gemini CLI': 0.0196}
+   session-level Spearman rho(approval-wait share, human-prompt share) = 0.169 (n=10,363)
+
+==============================================================================
+Generalisation: other datasets scored with the SWE-chat models
+==============================================================================
+   agentlogs (real autonomous agents, interval likelihood for 1-s times, pooled f_A):
+      sessions >= 20 gaps with no user message: 8,919; wrongly called steered: 6.0% (Wilson 95% CI 5.5%-6.5%)
+      share of single gaps scored human-like (llr > 0): 5.4%
+   tracecommons: gaps 4,236 (A 3,909, H 319, D 8); gap AUC A vs H = 0.948  (f_A used: Claude Code)
+      sessions >= 20 gaps: 23; only one class present, no session AUC
+
+Saved: timing_results.json, figures/a2_gap_densities.png, figures/a3_power_vs_k.png, models/timing_models.joblib, data/session_scores_timing.parquet
+Done. Send timing_summary.txt and the two figures back.

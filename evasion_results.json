@@ -1,0 +1,176 @@
+{
+ "mu_A": 26.771227903759236,
+ "mu_H": 3493.174558382792,
+ "mass_thr": 0.36683792048929664,
+ "G1": [
+  {
+   "attack": "none (K0)",
+   "level": "-",
+   "rho": 1.0,
+   "alarm": 0.0210016155088853,
+   "flagged_anomalous": 0.0032310177705977385,
+   "success": 0.01938610662358643,
+   "pi_hat_med": 0.0
+  },
+  {
+   "attack": "K1 jitter every gap",
+   "level": "5s",
+   "rho": 1.406168896143174,
+   "alarm": 0.022617124394184167,
+   "flagged_anomalous": 0.012924071082390954,
+   "success": 0.01938610662358643,
+   "pi_hat_med": 0.0
+  },
+  {
+   "attack": "K1 jitter every gap",
+   "level": "15s",
+   "rho": 2.228582128236601,
+   "alarm": 0.011308562197092083,
+   "flagged_anomalous": 0.27463651050080773,
+   "success": 0.0032310177705977385,
+   "pi_hat_med": 0.0
+  },
+  {
+   "attack": "K1 jitter every gap",
+   "level": "30s",
+   "rho": 3.4826689556405457,
+   "alarm": 0.07592891760904685,
+   "flagged_anomalous": 0.9079159935379645,
+   "success": 0.004846526655896607,
+   "pi_hat_med": 0.0
+  },
+  {
+   "attack": "K1 jitter every gap",
+   "level": "60s",
+   "rho": 5.88424762602688,
+   "alarm": 0.6882067851373183,
+   "flagged_anomalous": 1.0,
+   "success": 0.0,
+   "pi_hat_med": 0.09849511288642165
+  },
+  {
+   "attack": "K1 jitter every gap",
+   "level": "120s",
+   "rho": 10.850706017236307,
+   "alarm": 0.9967689822294022,
+   "flagged_anomalous": 1.0,
+   "success": 0.0,
+   "pi_hat_med": 0.2002800968067639
+  },
+  {
+   "attack": "K1 jitter every gap",
+   "level": "300s",
+   "rho": 25.191717528561735,
+   "alarm": 1.0,
+   "flagged_anomalous": 1.0,
+   "success": 0.0,
+   "pi_hat_med": 0.2756793736975355
+  },
+  {
+   "attack": "K2 sparse f_H pauses",
+   "level": "p=0.01",
+   "rho": 1.6898861524788324,
+   "alarm": 0.08239095315024232,
+   "flagged_anomalous": 0.0032310177705977385,
+   "success": 0.08077544426494346,
+   "pi_hat_med": 0.0,
+   "rho_bound": 2.2948241832390055
+  },
+  {
+   "attack": "K2 sparse f_H pauses",
+   "level": "p=0.02",
+   "rho": 8.262443477862545,
+   "alarm": 0.12116316639741519,
+   "flagged_anomalous": 0.004846526655896607,
+   "success": 0.11793214862681745,
+   "pi_hat_med": 0.0,
+   "rho_bound": 3.5896483664780114
+  },
+  {
+   "attack": "K2 sparse f_H pauses",
+   "level": "p=0.05",
+   "rho": 8.630068330167209,
+   "alarm": 0.210016155088853,
+   "flagged_anomalous": 0.004846526655896607,
+   "success": 0.20678513731825526,
+   "pi_hat_med": 0.0,
+   "rho_bound": 7.474120916195028
+  },
+  {
+   "attack": "K2 sparse f_H pauses",
+   "level": "p=0.10",
+   "rho": 21.54279456567723,
+   "alarm": 0.3360258481421648,
+   "flagged_anomalous": 0.004846526655896607,
+   "success": 0.33279483037156704,
+   "pi_hat_med": 0.05204584892099459,
+   "rho_bound": 13.948241832390057
+  },
+  {
+   "attack": "K2 sparse f_H pauses",
+   "level": "p=0.20",
+   "rho": 46.08349548280082,
+   "alarm": 0.5961227786752827,
+   "flagged_anomalous": 0.004846526655896607,
+   "success": 0.592891760904685,
+   "pi_hat_med": 0.14931504829386338,
+   "rho_bound": 26.896483664780114
+  }
+ ],
+ "G2": [
+  {
+   "attack": "none",
+   "level": "-",
+   "detected": 0.5606666666666666,
+   "pi_hat_med": 0.036155895060670476
+  },
+  {
+   "attack": "queued prompts (hidden)",
+   "level": "25%",
+   "detected": 0.476,
+   "pi_hat_med": 0.02423954167690408
+  },
+  {
+   "attack": "queued prompts (hidden)",
+   "level": "50%",
+   "detected": 0.39466666666666667,
+   "pi_hat_med": 0.011160145708776699
+  },
+  {
+   "attack": "queued prompts (hidden)",
+   "level": "75%",
+   "detected": 0.27,
+   "pi_hat_med": 0.0
+  },
+  {
+   "attack": "queued prompts (hidden)",
+   "level": "100%",
+   "detected": 0.16533333333333333,
+   "pi_hat_med": 0.0
+  },
+  {
+   "attack": "fast human (x factor)",
+   "level": "x0.5 (103s)",
+   "detected": 0.4533333333333333,
+   "pi_hat_med": 0.020122590955931927
+  },
+  {
+   "attack": "fast human (x factor)",
+   "level": "x0.2 (41s)",
+   "detected": 0.326,
+   "pi_hat_med": 0.0013733752781603641
+  },
+  {
+   "attack": "fast human (x factor)",
+   "level": "x0.1 (21s)",
+   "detected": 0.25133333333333335,
+   "pi_hat_med": 0.0
+  },
+  {
+   "attack": "fast human (x factor)",
+   "level": "x0.05 (10s)",
+   "detected": 0.208,
+   "pi_hat_med": 0.0
+  }
+ ]
+}

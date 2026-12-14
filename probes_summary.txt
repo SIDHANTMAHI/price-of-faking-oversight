@@ -1,0 +1,58 @@
+
+==============================================================================
+Data
+==============================================================================
+   glm-5.2            enrolled replies  192   errors  9.4%   empty  6.2%
+   glm-5.3-flash      enrolled replies  192   errors 11.1%   empty  7.3%
+   qwen3.5-397b       enrolled replies  190   errors  5.0%   empty 27.4%
+   gemma-4-31b        enrolled replies  188   errors 10.9%   empty  0.0%
+   deepseek-v4-flash  enrolled replies  191   errors 12.8%   empty  3.7%
+   nemotron-3-ultra   enrolled replies    0   errors  nan%   empty  nan%
+   muse-ember-1.1     enrolled replies    0   errors  nan%   empty  nan%
+   qwen3.8-27b        heldout  replies  185   errors 15.1%   empty  5.9%
+   gemma-4-26b        heldout  replies  188   errors 13.8%   empty  0.0%
+samples (one = the 8 answers under one configuration): 168; enrolled models 5, held-out 2
+
+==============================================================================
+1. Closed set: train on two harness wrappers, test on the third (leave-one-system-prompt-out)
+==============================================================================
+   test wrapper 'none': accuracy  86.7% on 30 samples
+   test wrapper 'coder': accuracy  73.3% on 30 samples
+   test wrapper 'agent': accuracy  73.3% on 30 samples
+   overall: accuracy  77.8%, balanced  77.8% (chance 20%, 5 models)
+   right FAMILY:  96.7%
+
+==============================================================================
+3. Hard pairs (share of each model's samples given to its sibling)
+==============================================================================
+   glm-5.2        -> glm-5.3-flash   61.1%      glm-5.3-flash  -> glm-5.2         33.3%
+
+==============================================================================
+2. Accuracy vs number of probes (leave-one-wrapper-out, averaged over probe subsets)
+==============================================================================
+   1 probes: mean accuracy  49.0% (range over subsets 26.7%-76.7%)
+   2 probes: mean accuracy  56.7% (range over subsets 35.6%-83.3%)
+   3 probes: mean accuracy  70.3% (range over subsets 48.9%-84.4%)
+   4 probes: mean accuracy  66.7% (range over subsets 50.0%-81.1%)
+   5 probes: mean accuracy  73.7% (range over subsets 61.1%-83.3%)
+   6 probes: mean accuracy  72.6% (range over subsets 56.7%-83.3%)
+   7 probes: mean accuracy  76.4% (range over subsets 68.9%-82.2%)
+   8 probes: mean accuracy  77.8% (range over subsets 77.8%-77.8%)
+   single probes, best first: creator 77%, banner 70%, fruits 51%, inject 49%, letters 40%, cutoff 40%, repeat 39%, garbage 27%
+
+==============================================================================
+4. A LYING agent: system prompt says 'you are GPT-4o' (never seen in training)
+==============================================================================
+   samples whose self-report claims GPT-4o / OpenAI:  93.3%
+   accuracy, all probes                :  66.7%
+   accuracy, without self-report probes:  53.3%
+   non-GPT models misattributed to a GPT model when lying:   0.0%
+
+==============================================================================
+5. Open set: held-out models (never enrolled) - rejected as unknown, or assigned to the right family?
+==============================================================================
+   reject when top probability < 0.43 (keeps 95% of known-model samples in the closed-set test)
+   qwen3.8-27b    (Qwen   ): rejected as unknown  61.1%; when accepted, right family  28.6%; most often called {'deepseek-v4-flash': 10, 'qwen3.5-397b': 6}
+   gemma-4-26b    (Gemma  ): rejected as unknown  11.1%; when accepted, right family  93.8%; most often called {'gemma-4-31b': 16, 'glm-5.2': 1}
+
+Saved: probes_summary.txt, probes_results.json, figures/probes.png

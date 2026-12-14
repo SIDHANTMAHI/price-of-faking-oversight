@@ -1,0 +1,67 @@
+pi0 (CUSUM design value) = 0.088; gaps 1,947,007
+
+==============================================================================
+CUSUM threshold, set on TRAINING autonomous sessions
+==============================================================================
+train autonomous sessions: 1,098; threshold h = 3.60 (95th percentile of their CUSUM maximum)
+
+==============================================================================
+CUSUM on TEST sessions (held-out repositories)
+==============================================================================
+autonomous sessions: 651; false alarm 2.3% (Wilson 95% CI 1.4%-3.8%)
+steered sessions: 3,571; alarm raised 61.7%; of which before the first human gap (premature) 2.3%
+detection by true human share (share of gaps with a human prompt):
+   0-2%               n=  392  detected after the human appeared  45.7%
+   2-5%               n=1,147  detected after the human appeared  48.0%
+   5-10%              n=1,245  detected after the human appeared  64.3%
+   10-20%             n=  658  detected after the human appeared  73.9%
+   over 20%           n=  129  detected after the human appeared  80.6%
+detection delay after the first human gap: gaps n=2,121 p25=4.00 p50=18.00 p75=46.00;  seconds n=2,121 p25=698.94 p50=2009.19 p75=4602.35
+   detected within  1 gaps of the first human gap: 11.4% of steered sessions
+   detected within  5 gaps of the first human gap: 16.3% of steered sessions
+   detected within 10 gaps of the first human gap: 22.3% of steered sessions
+   detected within 20 gaps of the first human gap: 31.6% of steered sessions
+false alarm by session length (test autonomous):
+     20-  50 gaps: n= 498  false alarm 1.2%
+     50- 100 gaps: n= 123  false alarm 5.7%
+    100- 200 gaps: n=  29  false alarm 6.9%
+    200- max gaps: n=   1  false alarm 0.0%
+
+==============================================================================
+Steering intensity pi_hat (maximum likelihood, 95% likelihood-ratio interval)
+==============================================================================
+   train: Spearman rho(pi_hat, true share) = 0.637; mean |error| = 0.042; true share inside the 95% interval: 81.0%
+   test: Spearman rho(pi_hat, true share) = 0.698; mean |error| = 0.042; true share inside the 95% interval: 81.9%
+   test, mean pi_hat by true share:
+      none (autonomous)  n=  651  mean pi_hat 0.009  median 0.000
+      0-2%               n=  392  mean pi_hat 0.029  median 0.009
+      2-5%               n=1,147  mean pi_hat 0.040  median 0.025
+      5-10%              n=1,245  mean pi_hat 0.088  median 0.067
+      10-20%             n=  658  mean pi_hat 0.142  median 0.122
+      over 20%           n=  129  mean pi_hat 0.235  median 0.215
+
+   three levels (truth: autonomous = no human gap; loose = under 10% of gaps; close = more)
+   thresholds chosen on train: autonomous if pi_hat <= 0.000; close if pi_hat >= 0.063
+   test balanced accuracy 73.6% (chance 33.3%); confusion matrix (rows truth, columns predicted):
+predicted   autonomous  close  loose
+truth                               
+autonomous         578     30     43
+close               23    699     93
+loose              563    916   1277
+   AUC pi_hat: any human vs none 0.871;  close vs the rest 0.845
+
+==============================================================================
+Naive observer (keeps delegation gaps) - effect of the sub-agent confound
+==============================================================================
+   false alarm on autonomous sessions: 3.3% (vs 2.3% when D gaps are dropped)
+   autonomous sessions without delegation: n=561, false alarm 1.6%
+   autonomous sessions with delegation: n=100, false alarm 13.0%
+
+==============================================================================
+External data with the same h (no refitting)
+==============================================================================
+   AgentLogs autonomous sessions: 8,919; false alarm 1.7% (Wilson 95% CI 1.5%-2.0%); pi_hat n=8,919 p50=0.00 p90=0.01 p99=0.14
+   Trace Commons sessions: 23; alarm raised 52.2%; Spearman rho(pi_hat, true share) = 0.677
+
+Saved: steering_results.json, figures/b_pihat_vs_truth.png, figures/b_cusum_detection.png, data/session_scores_timing_v2.parquet, models/cusum.json
+Done. Send steering_summary.txt and the two figures back.

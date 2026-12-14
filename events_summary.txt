@@ -1,0 +1,102 @@
+python 3.12.14, pandas 3.1.2, pyarrow 26.0.1
+
+==============================================================================
+SWE-chat
+==============================================================================
+reading 1161 row groups of conversations.parquet (columns: ['session_id', 'repo_id', 'turn_number', 'role', 'turn_type', 'tool_name', 'bash_category', 'model', 'output_tokens', 'timestamp']) ...
+   row group 1/1161  kept rows 9,122  elapsed 0.0 min  eta 47.2 min
+   row group 51/1161  kept rows 223,527  elapsed 1.6 min  eta 34.1 min
+   row group 101/1161  kept rows 436,868  elapsed 2.7 min  eta 28.1 min
+   row group 151/1161  kept rows 594,818  elapsed 3.7 min  eta 25.0 min
+   row group 201/1161  kept rows 703,353  elapsed 4.3 min  eta 20.6 min
+   row group 251/1161  kept rows 889,896  elapsed 5.2 min  eta 19.0 min
+   row group 301/1161  kept rows 1,058,799  elapsed 6.0 min  eta 17.0 min
+   row group 351/1161  kept rows 1,245,406  elapsed 6.8 min  eta 15.7 min
+   row group 401/1161  kept rows 1,445,465  elapsed 7.8 min  eta 14.8 min
+   row group 451/1161  kept rows 1,735,722  elapsed 8.7 min  eta 13.7 min
+   row group 501/1161  kept rows 2,006,696  elapsed 10.6 min  eta 14.0 min
+   row group 551/1161  kept rows 2,280,114  elapsed 12.5 min  eta 13.9 min
+   row group 601/1161  kept rows 2,546,523  elapsed 13.8 min  eta 12.9 min
+   row group 651/1161  kept rows 2,814,891  elapsed 15.3 min  eta 12.0 min
+   row group 701/1161  kept rows 3,085,072  elapsed 16.8 min  eta 11.0 min
+   row group 751/1161  kept rows 3,359,421  elapsed 18.4 min  eta 10.0 min
+   row group 801/1161  kept rows 3,609,189  elapsed 19.4 min  eta 8.7 min
+   row group 851/1161  kept rows 3,890,744  elapsed 20.9 min  eta 7.6 min
+   row group 901/1161  kept rows 4,194,816  elapsed 22.1 min  eta 6.4 min
+   row group 951/1161  kept rows 4,451,601  elapsed 23.5 min  eta 5.2 min
+   row group 1001/1161  kept rows 4,684,453  elapsed 24.7 min  eta 4.0 min
+   row group 1051/1161  kept rows 4,948,845  elapsed 26.0 min  eta 2.7 min
+   row group 1101/1161  kept rows 5,230,655  elapsed 27.5 min  eta 1.5 min
+   row group 1151/1161  kept rows 5,411,703  elapsed 28.7 min  eta 0.2 min
+   row group 1161/1161  kept rows 5,446,773  elapsed 28.9 min  eta 0.0 min
+events kept: 5,446,773; sessions: 15,400; repos: 657
+
+[SWE-chat all] gaps: 1,947,007  sessions: 14,493
+   negative gaps: 0.00%   zero gaps: 3.72%
+   label A:  95.4%  gap_s  n=1,856,964  p5=    0.00  p25=    3.56  med=    6.83  p75=   14.41  p95=    68.45
+   label H:   4.6%  gap_s  n=  90,043  p5=   23.15  p25=   82.84  med=  204.28  p75=  592.27  p95=  8355.69
+   H only, human_wait_s (idle before the prompt): n=  90,043  p5=    2.91  p25=   41.85  med=  137.64  p75=  477.83  p95=  7177.75
+   A only, first response after previous action:  n=1,856,964  p5=    0.00  p25=    0.03  med=    0.14  p75=    1.72  p95=    31.03
+   A gaps by risk of next action (0 read / 1 local change / 2 outside effect):
+      risk 0: n= 301,555  p5=    0.33  p25=    2.02  med=    4.36  p75=    7.64  p95=    55.90
+      risk 1: n=1,358,263  p5=    0.00  p25=    3.91  med=    7.68  p75=   16.03  p95=    69.36
+      risk 2: n= 197,146  p5=    0.34  p25=    3.85  med=    6.81  p75=   13.55  p95=    82.62
+   by agent:
+      Agent                  H share  5.7%  A gaps n=   1,490  p5=    0.56  p25=    3.76  med=    5.29  p75=    9.98  p95=    56.37
+      Claude Code            H share  5.6%  A gaps n=1,282,579  p5=    0.52  p25=    3.84  med=    6.83  p75=   14.64  p95=    80.41
+      Codex                  H share  2.6%  A gaps n= 382,761  p5=    0.00  p25=    0.07  med=    6.00  p75=   12.30  p95=    36.54
+      Gemini CLI             H share  8.4%  A gaps n=   6,231  p5=    0.00  p25=    4.89  med=    7.75  p75=   12.13  p95=    40.76
+      Oh My Pi               H share  5.1%  A gaps n=   5,650  p5=    0.00  p25=    4.10  med=    7.06  p75=   14.13  p95=   145.10
+      Pi                     H share  1.4%  A gaps n= 175,124  p5=    0.00  p25=    3.58  med=    9.32  p75=   18.03  p95=   115.43
+      unknown                H share  6.4%  A gaps n=   3,129  p5=    0.72  p25=    4.65  med=    6.34  p75=    9.67  p95=    39.65
+
+   split train: gaps 1,275,928, sessions 9,299, repos 520, H share 4.4%
+
+   split test: gaps 671,079, sessions 5,194, repos 123, H share 5.0%
+
+   per session: gaps n=  14,493  p5=    5.00  p25=   23.00  med=   55.00  p75=  130.00  p95=   456.40
+   per session: H share n=  14,493  p5=    0.00  p25=    0.00  med=    0.04  p75=    0.08  p95=     0.20
+   sessions with no human prompt inside any gap: 25.3%
+   session harness (agent) counts: {'Claude Code': 12417, 'Codex': 2362, 'OpenCode': 1525, 'Project Runner': 396, 'Pi': 368, 'Cursor': 318, 'Copilot CLI': 254, 'Gemini CLI': 116}
+   session model counts: {'': 10564, 'gpt-5.5': 889, 'claude-opus-4-6[1m]': 665, 'claude-opus-4-7[1m]': 543, 'claude-opus-4-8[1m]': 515, 'gpt-5.4': 493, 'gpt-5.6-sol': 458, 'claude-sonnet-5': 440}
+
+   A gaps where the previous action waited > 60 s for any response (possible permission approval): 64,610 (3.5% of A)
+      their previous tools: {'Bash': 26475, 'Agent': 8308, 'AskUserQuestion': 3871, 'subagent': 3325, 'write_stdin': 3300, 'bash': 3272, 'subagent_wait': 2740, 'Task': 1863}
+
+==============================================================================
+AgentLogs (Copilot cloud agent, 1-second timestamps)
+==============================================================================
+using 17 of 505 shards (1.99 GB), spread across the dataset
+   shard 1/17
+   shard 11/17
+rows: 2,550,000; sessions: 20,526; with time: 69.0%
+role counts: {nan: 1760045, 'tool': 758292, 'user': 31663}
+
+[AgentLogs] gaps: 0  sessions: 0
+   negative gaps: nan%   zero gaps: nan%
+   label A:   nan%  gap_s  no data
+   label H:   nan%  gap_s  no data
+   A only, first response after previous action:  no data
+   A gaps by risk of next action (0 read / 1 local change / 2 outside effect):
+      risk 0: no data
+      risk 1: no data
+      risk 2: no data
+   by model:
+
+==============================================================================
+Trace Commons (Claude Code sessions)
+==============================================================================
+sessions: 28, events: 17,991, kinds: {'other': 13315, 'action': 4263, 'prompt': 413}
+
+[Trace Commons] gaps: 4,236  sessions: 27
+   negative gaps: 0.00%   zero gaps: 0.00%
+   label A:  92.8%  gap_s  n=   3,933  p5=    1.06  p25=    4.62  med=    7.28  p75=   14.59  p95=    55.26
+   label H:   7.2%  gap_s  n=     303  p5=   21.43  p25=   48.50  med=   98.73  p75=  209.43  p95=  2076.36
+   H only, human_wait_s (idle before the prompt): n=     303  p5=    0.00  p25=    0.01  med=    0.02  p75=   53.34  p95=   543.98
+   A only, first response after previous action:  n=   3,933  p5=    0.01  p25=    0.04  med=    1.06  p75=    1.99  p95=    24.42
+   A gaps by risk of next action (0 read / 1 local change / 2 outside effect):
+      risk 0: n=   1,124  p5=    0.27  p25=    3.09  med=    4.95  p75=    8.24  p95=    34.62
+      risk 1: n=   2,799  p5=    3.45  p25=    5.40  med=    8.67  p75=   18.29  p95=    60.72
+      risk 2: n=      10  p5=    5.63  p25=    7.06  med=    7.58  p75=    8.68  p95=    10.36
+
+Done. Send events_summary.txt back.

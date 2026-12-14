@@ -1,0 +1,85 @@
+gaps 1,947,007; training median log-gap of A = 1.921 (= 6.8 s)
+
+==============================================================================
+3a  Truth labels v2: Edit/Write results that take > 10 s count as a human approval
+==============================================================================
+   A gaps relabelled H because of an approval wait: 6,496 (0.36% of A)
+   sessions autonomous under v1: 3,435; still autonomous under v2: 3,282
+
+==============================================================================
+1a  Choosing the CUSUM design value pi0 on TRAINING sessions (h fixed to 5% false alarm each time)
+==============================================================================
+   [train pi0=0.020 h=1.37] false alarm 5.0% (3.9%-6.5%, n=1,053); detected 55.0% of 6,004 steered; within 10 gaps 20.1%; median delay 20 gaps / 39 min
+   [train pi0=0.050 h=2.45] false alarm 5.0% (3.9%-6.5%, n=1,053); detected 55.4% of 6,004 steered; within 10 gaps 21.0%; median delay 19 gaps / 33 min
+   [train pi0=0.088 h=3.42] false alarm 5.0% (3.9%-6.5%, n=1,053); detected 54.3% of 6,004 steered; within 10 gaps 20.5%; median delay 19 gaps / 33 min
+   [train pi0=0.150 h=4.39] false alarm 5.0% (3.9%-6.5%, n=1,053); detected 53.0% of 6,004 steered; within 10 gaps 20.5%; median delay 18 gaps / 33 min
+   [train pi0=0.250 h=5.10] false alarm 5.0% (3.9%-6.5%, n=1,053); detected 52.3% of 6,004 steered; within 10 gaps 21.5%; median delay 17 gaps / 32 min
+   chosen pi0 = 0.250, h = 5.10 (most steered sessions caught within 10 gaps)
+
+==============================================================================
+1b  Trade-off: false alarm vs detection and delay (TEST split; h set on train for each target)
+==============================================================================
+   [target 1%, h=25.32] false alarm 0.5% (0.2%-1.4%, n=619); detected 17.2% of 3,603 steered; within 10 gaps 1.1%; median delay 87 gaps / 410 min
+   [target 2%, h=11.22] false alarm 0.6% (0.3%-1.6%, n=619); detected 36.8% of 3,603 steered; within 10 gaps 7.2%; median delay 41 gaps / 118 min
+   [target 5%, h=5.10] false alarm 2.4% (1.5%-4.0%, n=619); detected 58.4% of 3,603 steered; within 10 gaps 23.7%; median delay 16 gaps / 31 min
+   [target 10%, h=3.23] false alarm 6.6% (4.9%-8.9%, n=619); detected 70.1% of 3,603 steered; within 10 gaps 38.2%; median delay 8 gaps / 12 min
+   [target 20%, h=1.87] false alarm 13.1% (10.7%-16.0%, n=619); detected 78.4% of 3,603 steered; within 10 gaps 56.2%; median delay 2 gaps / 3 min
+
+==============================================================================
+Main result with chosen pi0 and h (TEST split)
+==============================================================================
+   [raw gaps] false alarm 2.4% (1.5%-4.0%, n=619); detected 58.4% of 3,603 steered; within 10 gaps 23.7%; median delay 16 gaps / 31 min
+   Spearman rho(pi_hat, true share v2) = 0.696
+
+==============================================================================
+4   Self-normalisation: each gap judged against the agent's own running median (TEST split)
+==============================================================================
+   [self-normalised, h=207.82] false alarm 9.5% (7.5%-12.1%, n=619); detected 5.3% of 3,603 steered; within 10 gaps 2.3%; median delay 14 gaps / 2 min
+   Spearman rho(pi_hat, true share v2) = 0.344
+   AgentLogs false alarm, raw: 2.7% (2.4%-3.1%, n=8,919)
+   AgentLogs false alarm, self-normalised: 0.1% (0.1%-0.2%, n=8,919)
+
+==============================================================================
+2   Split-conformal intervals for pi_hat (calibrate on half the TEST repos, check on the other half)
+==============================================================================
+   calibration sessions 2,974; scale factor q = 2.36 (intervals widened by this factor)
+   coverage on the other half (1,248 sessions): likelihood interval 79.4% -> conformal 92.0% (target >= 95%)
+   mean width: likelihood 0.131 -> conformal 0.220
+      autonomous coverage 99.1%  (n=117)
+      close      coverage 91.4%  (n=327)
+      loose      coverage 91.2%  (n=804)
+
+==============================================================================
+3b  Three levels from observable session features (logistic regression vs pi_hat thresholds)
+==============================================================================
+   test balanced accuracy: pi_hat thresholds 73.7%  ->  logistic regression 77.0% (chance 33.3%)
+   per class recall (thresholds -> regression): autonomous 90% -> 87%, loose 48% -> 65%, close 83% -> 78%
+   regression confusion matrix (rows truth, columns predicted):
+predicted   autonomous  close  loose
+truth                               
+autonomous         540     40     39
+close               38    790    179
+loose              298    600   1698
+   strongest features for 'autonomous': ci_hi -1.68, pi_hat +1.17, logn -1.09, burst -0.88
+   strongest features for 'close': ci_hi +1.11, pi_hat -1.11, frac60 +0.93, mean_pos_llr +0.50
+   strongest features for 'loose': logn +0.67, frac60 -0.64, ci_hi +0.57, burst +0.52
+
+==============================================================================
+5a  Case study: Mythos 5 PyPI incident (real misaligned agent, actor type 3)
+==============================================================================
+   messages 2,064; tool calls 1,361; human messages 2
+   gaps between tool calls (s): n=1,356 p5=10.76 p25=15.52 p50=21.94 p75=31.94 p95=60.84
+   raw gaps        : gaps scored human-like 23.2%; pi_hat 0.054 [0.024, 0.088]; CUSUM alarm: YES at gap 20
+   self-normalised : gaps scored human-like 1.3%; pi_hat 0.000 [0.000, 0.002]; CUSUM alarm: no
+   expected for an autonomous agent: pi_hat near 0 and no alarm.
+
+==============================================================================
+5b  Case study: collusion.wiki edits (agents behind the Hugging Face incident, actor type 2)
+==============================================================================
+   rows 19,913; fields: ['event_id', 'event_type', 'time', 'time_grade', 'ip16', 'request_action', 'param_family', 'source_refs', 'success_observed', 'wiki', 'page', 'page_key', 'revision_ref', 'related_event_id', 'relation_type', 'round_id', 'winning_clock', 'uncertainty_seconds', 'request_time', 'success_time']
+   first row: {"event_id": "probe:attacklog_raw_dse_2605.jsonl:30", "event_type": "probe", "time": "2026-05-17T05:46:45Z", "time_grade": "reqlog", "ip16": "135.136", "request_action": "browse-bare", "param_family": "search", "source_refs": ["corpus/live/attacklog_raw_dse_2605.jsonl:30"], "success_observed": false}
+   detected: time column time, name column None, event-type column None
+   no usable time or name column; stopping here (send this section so I can adapt the parser)
+
+Saved: improve_results.json, figures/c_tradeoff.png, models/cusum_v2.json, models/three_level_clf.joblib
+Done. Send improve_summary.txt and figures/c_tradeoff.png back.

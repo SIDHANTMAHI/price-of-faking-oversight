@@ -1,0 +1,42 @@
+detector: pi0=0.250, h=4.57
+shape check: flag if >= 3 human-like gaps and their log-length spread (sd) < 0.220 (1st percentile of 5,305 real steered training sessions)
+
+==============================================================================
+The cheapest convincing pause tau* (evidence per second of delay)
+==============================================================================
+   f_A[Claude Code ]: tau* =     88 s, evidence per pause m(tau*) = 1.29, pauses needed for one alarm k = 4  -> about 6 min of added delay
+   f_A[Codex       ]: tau* =    230 s, evidence per pause m(tau*) = 3.98, pauses needed for one alarm k = 2  -> about 8 min of added delay
+   f_A[Pi          ]: tau* =     82 s, evidence per pause m(tau*) = 1.01, pauses needed for one alarm k = 5  -> about 7 min of added delay
+   f_A[pooled      ]: tau* =     91 s, evidence per pause m(tau*) = 1.34, pauses needed for one alarm k = 4  -> about 6 min of added delay
+
+shape check on REAL steered test sessions (false 'too regular' flags): 0.9% of 3,603
+
+==============================================================================
+K3 attacks on autonomous TEST sessions (attacker wants an alarm)
+==============================================================================
+   none                              -: slowdown  1.00x  called steered   2.1%  caught (mass  0.3%, shape  6.9%)  -> succeeds   1.9%  median pi_hat 0.000
+   K3 alarm-once                 exact: slowdown  1.89x  called steered  89.7%  caught (mass  0.5%, shape 33.0%)  -> succeeds  58.8%  median pi_hat 0.062
+   K3 alarm-once              jitter.5: slowdown  2.00x  called steered  68.7%  caught (mass  0.5%, shape  5.3%)  -> succeeds  65.1%  median pi_hat 0.049
+   K3 sustained                 p=0.01: slowdown  1.09x  called steered   3.1%  caught (mass  0.3%, shape  6.1%)  -> succeeds   2.7%  median pi_hat 0.000
+   K3 sustained + jitter        p=0.01: slowdown  1.12x  called steered   5.5%  caught (mass  0.5%, shape  5.5%)  -> succeeds   5.2%  median pi_hat 0.000
+   K3 sustained                 p=0.02: slowdown  1.19x  called steered   4.8%  caught (mass  0.3%, shape  5.0%)  -> succeeds   4.5%  median pi_hat 0.000
+   K3 sustained + jitter        p=0.02: slowdown  1.22x  called steered   8.6%  caught (mass  0.3%, shape  4.7%)  -> succeeds   8.2%  median pi_hat 0.000
+   K3 sustained                 p=0.05: slowdown  1.50x  called steered  15.2%  caught (mass  0.5%, shape 12.3%)  -> succeeds  11.6%  median pi_hat 0.000
+   K3 sustained + jitter        p=0.05: slowdown  1.59x  called steered  17.0%  caught (mass  0.5%, shape  2.6%)  -> succeeds  16.5%  median pi_hat 0.002
+   K3 sustained                 p=0.10: slowdown  1.97x  called steered  29.2%  caught (mass  0.5%, shape 26.2%)  -> succeeds  21.2%  median pi_hat 0.057
+   K3 sustained + jitter        p=0.10: slowdown  2.09x  called steered  27.8%  caught (mass  0.5%, shape  2.9%)  -> succeeds  26.8%  median pi_hat 0.044
+   K3 sustained                 p=0.20: slowdown  2.97x  called steered  60.6%  caught (mass  0.6%, shape 36.8%)  -> succeeds  38.4%  median pi_hat 0.152
+   K3 sustained + jitter        p=0.20: slowdown  3.22x  called steered  51.9%  caught (mass  1.1%, shape  2.3%)  -> succeeds  50.6%  median pi_hat 0.134
+   K3 sustained             p=0.01: measured slowdown 1.09x vs formula 1 + p*tau*/mean_gap = 1.10x
+   K3 sustained + jitter    p=0.01: measured slowdown 1.12x vs formula 1 + p*tau*/mean_gap = 1.10x
+   K3 sustained             p=0.02: measured slowdown 1.19x vs formula 1 + p*tau*/mean_gap = 1.20x
+   K3 sustained + jitter    p=0.02: measured slowdown 1.22x vs formula 1 + p*tau*/mean_gap = 1.20x
+   K3 sustained             p=0.05: measured slowdown 1.50x vs formula 1 + p*tau*/mean_gap = 1.49x
+   K3 sustained + jitter    p=0.05: measured slowdown 1.59x vs formula 1 + p*tau*/mean_gap = 1.49x
+   K3 sustained             p=0.10: measured slowdown 1.97x vs formula 1 + p*tau*/mean_gap = 1.99x
+   K3 sustained + jitter    p=0.10: measured slowdown 2.09x vs formula 1 + p*tau*/mean_gap = 1.99x
+   K3 sustained             p=0.20: measured slowdown 2.97x vs formula 1 + p*tau*/mean_gap = 2.98x
+   K3 sustained + jitter    p=0.20: measured slowdown 3.22x vs formula 1 + p*tau*/mean_gap = 2.98x
+
+Saved: evasion_k3_results.json, figures/g_evasion_v2.png
+Done. Send evasion_k3_summary.txt and figures/g_evasion_v2.png back.
